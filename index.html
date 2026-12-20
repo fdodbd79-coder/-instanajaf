@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
 <title>InstaNajaf</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -12,35 +11,57 @@
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 50% -10%,#3d000a,#080808 55%);color:#fff;font-family:Tahoma,Arial;padding-bottom:92px;min-height:100vh}
 button,input,textarea{font:inherit;color:#fff}
-.topbar{position:sticky;top:0;z-index:5;background:rgba(8,8,8,.92);border-bottom:1px solid #3d000a;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.topbar{position:sticky;top:0;z-index:5;background:#080808;border-bottom:1px solid #3d000a;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:32px;font-weight:900;font-style:italic;background:linear-gradient(90deg,#ff1828,#ff6a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
-.top-actions{display:flex;gap:20px}
-.icon-btn{border:0;background:transparent;font-size:34px;cursor:pointer;position:relative}
-.badge{position:absolute;top:-4px;left:-10px;background:#ff1828;font-size:12px;border-radius:12px;padding:1px 7px}
-.stories{display:flex;gap:20px;overflow-x:auto;padding:18px 16px;border-bottom:1px solid #2a0006;scrollbar-width:none}
+.icon-btn{border:0;background:none;font-size:34px;cursor:pointer}
+.stories{display:flex;gap:20px;overflow-x:auto;padding:18px 16px;border-bottom:1px solid #2a0006}
 .story{flex:0 0 96px;text-align:center;font-size:14px;cursor:pointer}
-.story-ring{width:96px;height:96px;border-radius:50%;padding:3.5px;margin:auto auto 8px;background:conic-gradient(from 210deg,#ff1828,#70000b,#ff6a3d,#ff1828);position:relative;box-shadow:0 0 18px rgba(255,24,40,.55)}
-.story-inner{height:100%;border-radius:50%;border:3px solid #080808;background:#252525;display:grid;place-items:center;font-size:36px;font-weight:bold;overflow:hidden}
-.story-inner img{width:100%;height:100%;object-fit:cover}
-.add-story:after{content:"+";position:absolute;bottom:0;right:2px;width:28px;height:28px;border-radius:50%;background:#ff1828;border:3px solid #080808;display:grid;place-items:center;font-size:20px;font-weight:bold}
-main{max-width:620px;margin:auto}
+.ring{width:96px;height:96px;border-radius:50%;padding:3.5px;margin:auto auto 8px;background:conic-gradient(from 210deg,#ff1828,#70000b,#ff6a3d,#ff1828);box-shadow:0 0 18px rgba(255,24,40,.55);position:relative}
+.ring div{height:100%;border-radius:50%;border:3px solid #080808;background:#252525;display:grid;place-items:center;font-size:36px;overflow:hidden}
+.ring img{width:100%;height:100%;object-fit:cover}
+.plus:after{content:"+";position:absolute;bottom:0;right:2px;width:28px;height:28px;border-radius:50%;background:#ff1828;border:3px solid #080808;display:grid;place-items:center;font-weight:bold}
 .post{border-bottom:1px solid #2a0006}
-.post-head{display:flex;align-items:center;gap:11px;padding:14px 16px;cursor:pointer}
+.phead{display:flex;align-items:center;gap:11px;padding:14px 16px;cursor:pointer}
 .avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid #ff1828;display:grid;place-items:center;background:linear-gradient(135deg,#ff1828,#5c000d);font-weight:bold;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.user-info{flex:1}.username{font-size:15px;font-weight:bold}
-.location{font-size:12px;color:#999;margin-top:4px}
-.more{color:#ff1828;font-size:24px;background:none;border:0}
-.post-image{width:100%;height:72vh;background:#171717;display:block;object-fit:cover}
-.placeholder-image{height:72vh;display:grid;place-items:center;text-align:center;padding:25px;font-size:30px;font-weight:bold;background:radial-gradient(circle at 50% 40%,#8b0000,#171010 60%,#080808)}
-.post-actions{display:flex;align-items:center;gap:20px;padding:12px 16px 4px}
-.action{background:none;border:0;font-size:34px;padding:0;cursor:pointer}
-.bookmark{margin-right:auto}
+.pimg{width:100%;height:72vh;object-fit:cover;display:block}
+.ptext{height:72vh;display:grid;place-items:center;text-align:center;padding:25px;font-size:30px;font-weight:bold;background:radial-gradient(circle,#8b0000,#080808)}
+.actions{display:flex;gap:20px;padding:12px 16px 4px}
+.action{background:none;border:0;font-size:34px;cursor:pointer}
+.save{margin-right:auto}
 .likes,.caption{padding:4px 16px 14px;font-size:14px}
 .likes{font-weight:bold;padding-bottom:2px}
-.bottom-nav{position:fixed;bottom:0;right:0;left:0;z-index:6;background:rgba(8,8,8,.95);border-top:1px solid #3d000a;display:flex;justify-content:space-around;padding:16px 5px 20px}
-.nav-btn{background:none;border:0;color:#ddd;font-size:36px;padding:5px 13px;cursor:pointer}
-.nav-btn.active{color:#ff1828;text-shadow:0 0 14px rgba(255,24,40,.8)}
-.page{display:none}.page.active{display:block}
+nav{position:fixed;bottom:0;right:0;left:0;background:#080808;border-top:1px solid #3d000a;display:flex;justify-content:space-around;padding:16px 5px 20px;z-index:6}
+.nav-btn{background:none;border:0;color:#ddd;font-size:36px;cursor:pointer}
+.nav-btn.active{color:#ff1828}
+.page{display:none}
+.page.active{display:block}
 .pad{padding:18px}
-.ptitle{text-align:center;font-size:19px;font-weight:bold;padding:16px;position:relative;border-bottom:1px solid #
+.ptitle{text-align:center;font-size:19px;font-weight:bold;padding:16px;position:relative;border-bottom:1px solid #2a0006}
+.back{position:absolute;right:18px;font-size:26px;cursor:pointer}
+.gear{position:absolute;left:18px;font-size:26px;cursor:pointer}
+input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:22px;border:1px solid #3d000a;font-size:16px;background:#161616;outline:none}
+.primary{width:100%;border:0;border-radius:22px;background:linear-gradient(90deg,#c4001d,#ff1828,#ff5a3c);padding:13px;font-weight:bold;margin-top:10px;cursor:pointer}
+.grey{background:#262626}
+.card{border:1px solid #3d000a;padding:34px 24px;margin:50px 18px;text-align:center;border-radius:24px;background:linear-gradient(160deg,#1a0004,#0d0d0d)}
+#preview{width:100%;border-radius:16px;display:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid div,.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:radial-gradient(circle,#541018,#171010);display:grid;place-items:center;font-size:24px}
+.big{width:96px;height:96px;flex-basis:96px;font-size:38px}
+.stats{display:flex;justify-content:space-around;text-align:center;flex:1}
+.prow{display:flex;align-items:center;gap:20px;padding:18px}
+.row{display:flex;align-items:center;gap:13px;padding:13px 18px;cursor:pointer}
+.row small{color:#aaa;display:block}
+.row button{width:auto;margin:0;padding:9px 20px}
+.box{position:fixed;inset:0;background:#080808;z-index:20;display:none;flex-direction:column;overflow-y:auto}
+.list{flex:1;overflow-y:auto;padding:10px}
+.cbar{display:flex;gap:8px;padding:10px;align-items:center}
+.cbar input{flex:1}
+.cbar button{width:90px;margin:0}
+#storyImg{flex:1;width:100%;object-fit:cover}
+.bubble{max-width:75%;padding:11px 15px;border-radius:20px;margin:6px 0;width:fit-content}
+.me{background:linear-gradient(90deg,#c4001d,#ff1828);margin-right:auto}
+.them{background:#262626;margin-left:auto}
+</style>
+</head>
+<body>
