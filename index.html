@@ -72,3 +72,89 @@ input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:22px;border:1p
 <nav><button class="nav-btn active" onclick="show('home',this)">⌂</button><button class="nav-btn" onclick="show('search',this)">⌕</button>
 <button class="nav-btn" onclick="show('add',this)">＋</button><button class="nav-btn" onclick="show('chat',this)">✉</button>
 <button class="nav-btn" onclick="show('profile',this)">👤</button></nav></div>
+<div id="userBox" class="box"><div class="ptitle"><span class="back" onclick="userBox.style.display='none'">›</span><span id="uUsername"></span></div>
+<div class="prow"><div class="avatar big" id="uAvatar"></div><div class="stats">
+<div><b id="uCount">0</b><br>منشور</div><div><b id="uFollowers">0</b><br>متابِع</div><div><b id="uFollowing">0</b><br>يتابع</div></div></div>
+<div class="pad" style="padding-top:0"><b id="uName"></b><br><small id="uBio"></small>
+<div style="display:flex;gap:8px"><button class="primary" id="followBtn" onclick="toggleFollow()">متابعة</button>
+<button class="primary grey" onclick="messageUser()">مراسلة ✉</button></div></div><div class="grid" id="uGrid"></div></div>
+<div id="chatBox" class="box"><div class="ptitle"><span class="back" onclick="chatBox.style.display='none'">›</span><span id="chatName"></span></div>
+<div id="messagesList" class="list"></div><div class="cbar"><input id="messageText" placeholder="اكتب رسالة...">
+<button class="primary" onclick="sendMessage()">إرسال</button></div></div>
+<div id="commentsBox" class="box"><div class="ptitle"><span class="back" onclick="commentsBox.style.display='none'">›</span>التعليقات</div>
+<div id="commentsList" class="list"></div><div class="cbar"><input id="commentText" placeholder="أضف تعليقاً...">
+<button class="primary" onclick="sendComment()">نشر</button></div></div>
+<div id="storyBox" class="box"><div class="ptitle"><span class="back" onclick="storyBox.style.display='none'">›</span><span id="storyName"></span></div>
+<img id="storyImg"><div class="cbar"><input id="storyReply" placeholder="رد على الستوري...">
+<button class="action" id="storyHeart" onclick="likeStory()">♡</button>
+<button class="action" onclick="replyStory()">➤</button></div></div>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyCeuHBwDLE5JSh7hyIiO7kTiL1snNDgJFI",authDomain:"instanajaf-8331b.firebaseapp.com",projectId:"instanajaf-8331b",storageBucket:"instanajaf-8331b.firebasestorage.app",messagingSenderId:"793014996377",appId:"1:793014996377:web:505e11257e1c906b2d1708"});
+const auth=firebase.auth(),db=firebase.firestore();
+let user,me={},allUsers=[],allPosts=[],imgData="",currentPost,storyPost,chatWith,viewUser,unsub,unsubChat,confirmResult;
+function show(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");topbar.style.display=id=="home"?"flex":"none";if(btn){document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}scrollTo(0,0)}
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){msg.textContent=e.message}}
+async function sendCode(){let p=phoneInput.value.replace(/[\s-]/g,"");if(p.startsWith("07"))p="+964"+p.slice(1);if(!p.startsWith("+"))p="+964"+p;msg.textContent="جاري الإرسال...";
+try{if(!window.recaptchaVerifier)window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier("recaptcha",{size:"invisible"});
+confirmResult=await auth.signInWithPhoneNumber(p,window.recaptchaVerifier);codeArea.style.display="block";sendBtn.style.display="none";msg.textContent="وصل الرمز SMS"}catch(e){msg.textContent=e.message}}
+async function verifyCode(){try{await confirmResult.confirm(codeInput.value.trim())}catch(e){msg.textContent="الرمز غلط"}}auth.onAuthStateChanged(async u=>{user=u;loginPage.style.display=u?"none":"block";
+if(!u){app.style.display="none";setupPage.style.display="none";return}
+const ref=db.collection("users").doc(u.uid),doc=await ref.get();
+if(!doc.exists||!doc.data().username){await ref.set({name:u.displayName||u.phoneNumber||"مستخدم",photo:u.photoURL||"",uid:u.uid,followers:[],following:[]},{merge:true});
+setupPage.style.display="block";return}startApp()});
+async function saveUsername(){const username=newUsername.value.trim().replace("@","").toLowerCase();
+if(username.length<3){setupMsg.textContent="اليوزر قصير";return}
+if(!(await db.collection("users").where("username","==",username).get()).empty){setupMsg.textContent="اليوزر مأخوذ";return}
+await db.collection("users").doc(user.uid).update({username,bio:newBio.value});setupPage.style.display="none";startApp()}
+function startApp(){app.style.display="block";
+db.collection("users").doc(user.uid).onSnapshot(d=>{me=d.data();pName.textContent=me.name;pUsername.textContent="@"+me.username;pBio.textContent=me.bio||"";
+followersCount.textContent=(me.followers||[]).length;followingCount.textContent=(me.following||[]).length;
+pAvatar.innerHTML=me.photo?`<img src="${me.photo}">`:me.name[0];setName.value=me.name;setUsername.value=me.username;setBio.value=me.bio||""});
+loadUsers();loadPosts()}
+async function saveSettings(){const username=setUsername.value.trim().replace("@","").toLowerCase();
+if(username!==me.username&&!(await db.collection("users").where("username","==",username).get()).empty){setMsg.textContent="اليوزر مأخوذ";return}
+await db.collection("users").doc(user.uid).update({name:setName.value,username,bio:setBio.value});setMsg.textContent="تم الحفظ ✅"}
+function loadUsers(){db.collection("users").onSnapshot(s=>{allUsers=[];s.forEach(d=>allUsers.push(d.data()));renderUsers();
+chatList.innerHTML=allUsers.filter(u=>u.uid!==user.uid&&u.username).map(u=>`<div class="row" onclick="openChat('${u.uid}','@${u.username}')"><div class="avatar">${u.photo?`<img src="${u.photo}">`:u.name[0]}</div><div><b>@${u.username}</b><small>${u.name} • مراسلة ✉</small></div></div>`).join("")||'<p style="text-align:center;color:#888">ماكو مستخدمين بعد</p>'})}
+function renderUsers(){const q=(searchInput.value||"").toLowerCase();
+usersList.innerHTML=allUsers.filter(u=>u.uid!==user.uid&&u.username&&(u.username.includes(q)||u.name.toLowerCase().includes(q))).map(u=>{
+const f=(me.following||[]).includes(u.uid);
+return `<div class="row"><div class="avatar" onclick="openUser('${u.uid}')">${u.photo?`<img src="${u.photo}">`:u.name[0]}</div><div style="flex:1" onclick="openUser('${u.uid}')"><b>@${u.username}</b><small>${u.name}</small></div><button class="primary ${f?"grey":""}" onclick="toggleFollowUid('${u.uid}')">${f?"تتابعه":"متابعة"}</button></div>`}).join("")}
+async function toggleFollowUid(uid){const f=(me.following||[]).includes(uid),op=f?firebase.firestore.FieldValue.arrayRemove:firebase.firestore.FieldValue.arrayUnion;
+await db.collection("users").doc(user.uid).update({following:op(uid)});await db.collection("users").doc(uid).update({followers:op(user.uid)})}
+function openUser(uid){if(uid===user.uid){show("profile");return}viewUser=allUsers.find(u=>u.uid===uid);if(!viewUser)return;
+uUsername.textContent="@"+viewUser.username;uName.textContent=viewUser.name;uBio.textContent=viewUser.bio||"";
+uAvatar.innerHTML=viewUser.photo?`<img src="${viewUser.photo}">`:viewUser.name[0];
+uFollowers.textContent=(viewUser.followers||[]).length;uFollowing.textContent=(viewUser.following||[]).length;
+const mine=allPosts.filter(p=>p.uid===uid);uCount.textContent=mine.length;
+uGrid.innerHTML=mine.map(p=>p.image?`<img src="${p.image}">`:"<div>❤️</div>").join("");
+followBtn.textContent=(me.following||[]).includes(uid)?"تتابعه ✓":"متابعة";userBox.style.display="flex"}
+async function toggleFollow(){await toggleFollowUid(viewUser.uid);setTimeout(()=>openUser(viewUser.uid),400)}
+function messageUser(){userBox.style.display="none";openChat(viewUser.uid,"@"+viewUser.username)}
+function openChat(uid,name){chatWith=uid;chatName.textContent=name;chatBox.style.display="flex";if(unsubChat)unsubChat();
+unsubChat=db.collection("chats").doc([user.uid,uid].sort().join("_")).collection("messages").orderBy("time").onSnapshot(s=>{
+messagesList.innerHTML=s.empty?'<p style="text-align:center;color:#888">ابدأ المحادثة 👋</p>':"";
+s.forEach(d=>{const m=d.data();messagesList.innerHTML+=`<div class="bubble ${m.from===user.uid?"me":"them"}">${m.text}</div>`});
+messagesList.scrollTop=messagesList.scrollHeight})}
+async function sendMessage(){if(!messageText.value.trim())return;const text=messageText.value;messageText.value="";
+await db.collection("chats").doc([user.uid,chatWith].sort().join("_")).collection("messages").add({text,from:user.uid,time:Date.now()})}function pick(e){const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{
+const c=document.createElement("canvas"),s=Math.min(1,900/img.width);c.width=img.width*s;c.height=img.height*s;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);imgData=c.toDataURL("image/jpeg",.72);
+preview.src=imgData;preview.style.display="block"};img.src=URL.createObjectURL(f)}
+async function addPost(){if(!imgData&&!postText.value.trim())return;addMsg.textContent="جاري النشر...";
+await db.collection("posts").add({text:postText.value,image:imgData,name:me.name,username:me.username,photo:me.photo||"",uid:user.uid,likedBy:[],time:Date.now()});
+postText.value="";imgData="";preview.style.display="none";addMsg.textContent="";show("home")}
+async function like(id,liked){await db.collection("posts").doc(id).update({likedBy:liked?firebase.firestore.FieldValue.arrayRemove(user.uid):firebase.firestore.FieldValue.arrayUnion(user.uid)})}
+function openStory(uid){const p=allPosts.find(x=>x.uid==uid&&x.image)||allPosts.find(x=>x.uid==uid);if(!p)return;
+storyPost=p;storyName.textContent="@"+(p.username||p.name);storyImg.src=p.image||"";
+storyHeart.textContent=(p.likedBy||[]).includes(user.uid)?"❤️":"♡";storyBox.style.display="flex"}
+async function likeStory(){const l=(storyPost.likedBy||[]).includes(user.uid);await like(storyPost.id,l);storyHeart.textContent=l?"♡":"❤️"}
+async function replyStory(){if(!storyReply.value.trim())return;
+await db.collection("posts").doc(storyPost.id).collection("comments").add({text:"💬 رد ستوري: "+storyReply.value,name:me.name,photo:me.photo||"",time:Date.now()});
+storyReply.value="";storyReply.placeholder="تم إرسال الرد ✅"}
+function openComments(id){currentPost=id;commentsBox.style.display="flex";if(unsub)unsub();
+unsub=db.collection("posts").doc(id).collection("comments").orderBy("time").onSnapshot(s=>{
+commentsList.innerHTML=s.empty?'<p style="text-align:center;color:#888">لا توجد تعليقات</p>':"";
+s.forEach(d=>{const c=d.data();commentsList.innerHTML+=`<div class="row"><div class="avatar">${c.photo?`<img src="${c.photo}">`:c.name[0]}</div><div><b>${c.name}</b><small style="color:#fff">${c.text}</small></div></div>`})})}
+async function sendComment(){if(!commentText.value.trim())return;
+await
