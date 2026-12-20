@@ -1,377 +1,278 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>InstaNajaf</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-:root {
-  --bg:#080808;
-  --panel:#111;
-  --text:#fff;
-  --muted:#999;
-  --red:#ff1828;
-  --line:#292929;
-}
+:root{--bg:#080808;--panel:#111;--muted:#999;--red:#ff1828;--line:#292929}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Tahoma,Arial,sans-serif;padding-bottom:78px;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{
-  position:sticky;top:0;z-index:5;
-  background:#080808;border-bottom:1px solid var(--line);
-  padding:13px 16px;display:flex;
-  align-items:center;justify-content:space-between;
-}
-.logo{font-size:27px;font-weight:900}
-.logo span{color:var(--red)}
-.top-actions{display:flex;gap:17px}
-.icon-btn{
-  border:0;color:white;background:transparent;
-  font-size:25px;padding:3px;
-}
-.stories{
-  display:flex;gap:14px;overflow-x:auto;
-  padding:17px 14px 15px;border-bottom:1px solid var(--line);
-}
-.story{
-  flex:0 0 72px;text-align:center;
-  font-size:12px;color:#ddd;
-}
-.story-ring{
-  width:68px;height:68px;border-radius:50%;
-  padding:3px;margin:auto auto 7px;
-  background:linear-gradient(135deg,#ff5260,#ed0014,#70000b);
-}
-.story-inner{
-  height:100%;border-radius:50%;border:2px solid #090909;
-  background:#252525;display:grid;place-items:center;
-  font-size:26px;font-weight:bold;
-}
-.add-story{position:relative}
-.add-story:after{
-  content:"+";position:absolute;bottom:1px;right:0;
-  width:22px;height:22px;border-radius:50%;
-  background:var(--red);border:2px solid var(--bg);
-  display:grid;place-items:center;font-size:18px;
-}
+body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial;padding-bottom:92px}
+button,input,textarea{font:inherit;color:#fff}
+.topbar{position:sticky;top:0;z-index:5;background:#080808;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:32px;font-weight:900}.logo span{color:var(--red)}
+.top-actions{display:flex;gap:20px}
+.icon-btn{border:0;background:transparent;font-size:34px;padding:3px;cursor:pointer;position:relative}
+.badge{position:absolute;top:-4px;left:-10px;background:var(--red);font-size:12px;border-radius:12px;padding:1px 7px}
+.stories{display:flex;gap:20px;overflow-x:auto;padding:18px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.story{flex:0 0 96px;text-align:center;font-size:14px;cursor:pointer}
+.story-ring{width:96px;height:96px;border-radius:50%;padding:3.5px;margin:auto auto 8px;background:linear-gradient(135deg,#ff5260,#ed0014,#70000b);position:relative;box-shadow:0 0 16px rgba(255,24,40,.5)}
+.story-inner{height:100%;border-radius:50%;border:3px solid #090909;background:#252525;display:grid;place-items:center;font-size:36px;font-weight:bold;overflow:hidden}
+.story-inner img{width:100%;height:100%;object-fit:cover}
+.add-story:after{content:"+";position:absolute;bottom:0;right:2px;width:28px;height:28px;border-radius:50%;background:var(--red);border:3px solid var(--bg);display:grid;place-items:center;font-size:20px;font-weight:bold}
 main{max-width:620px;margin:auto}
 .post{border-bottom:1px solid var(--line)}
-.post-head{
-  display:flex;align-items:center;gap:10px;padding:13px 15px;
-}
-.avatar{
-  width:42px;height:42px;flex:0 0 42px;
-  border-radius:50%;border:2px solid var(--red);
-  display:grid;place-items:center;background:#222;font-weight:bold;
-}
-.user-info{flex:1}
-.username{font-size:14px;font-weight:bold}
+.post-head{display:flex;align-items:center;gap:11px;padding:14px 16px}
+.avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;background:#222;font-weight:bold;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.user-info{flex:1}.username{font-size:15px;font-weight:bold}
 .location{font-size:12px;color:var(--muted);margin-top:4px}
-.more{color:var(--red);font-size:22px;background:none;border:0}
-.post-image{
-  width:100%;aspect-ratio:1/1;background:#171717;
-  display:block;object-fit:cover;
-}
-.placeholder-image{
-  aspect-ratio:1/1;display:grid;place-items:center;
-  text-align:center;padding:25px;font-size:22px;
-  font-weight:bold;
-  background:radial-gradient(circle at 50% 40%,#541018,#171010 60%,#080808);
-}
-.placeholder-image small{
-  display:block;color:#ffb5bb;font-size:13px;margin-top:12px;
-}
-.post-actions{
-  display:flex;align-items:center;gap:17px;
-  padding:10px 14px 3px;
-}
-.action{
-  background:none;border:0;color:white;
-  font-size:25px;padding:0;
-}
-.action.liked{color:var(--red)}
+.more{color:var(--red);font-size:24px;background:none;border:0}
+.post-image{width:100%;height:72vh;background:#171717;display:block;object-fit:cover}
+.placeholder-image{height:72vh;display:grid;place-items:center;text-align:center;padding:25px;font-size:30px;font-weight:bold;background:radial-gradient(circle at 50% 40%,#541018,#171010 60%,#080808)}
+.post-actions{display:flex;align-items:center;gap:20px;padding:12px 16px 4px}
+.action{background:none;border:0;font-size:34px;padding:0;cursor:pointer}
 .bookmark{margin-right:auto}
-.likes,.caption,.comments,.time{
-  padding:4px 15px;font-size:13px;
-}
-.likes{font-weight:bold}
-.caption{line-height:1.8}
-.caption strong{margin-left:5px}
-.comments,.time{color:var(--muted)}
-.time{font-size:11px;padding-bottom:13px}
-.bottom-nav{
-  position:fixed;bottom:0;right:0;left:0;z-index:6;
-  background:#080808;border-top:1px solid var(--line);
-  display:flex;justify-content:space-around;padding:10px 5px 13px;
-}
-.nav-btn{
-  background:none;border:0;color:#ddd;
-  font-size:23px;padding:5px 13px;
-}
+.likes,.caption{padding:4px 16px 14px;font-size:14px}
+.likes{font-weight:bold;padding-bottom:2px}
+.bottom-nav{position:fixed;bottom:0;right:0;left:0;z-index:6;background:#080808;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:16px 5px 20px}
+.nav-btn{background:none;border:0;color:#ddd;font-size:36px;padding:5px 13px;cursor:pointer}
 .nav-btn.active{color:var(--red)}
-.notice{
-  position:fixed;bottom:83px;left:50%;
-  transform:translateX(-50%);background:#242424;
-  border:1px solid #444;border-radius:20px;
-  padding:10px 16px;font-size:13px;
-  display:none;z-index:10;white-space:nowrap;
-}
-.modal{
-  display:none;position:fixed;inset:0;z-index:20;
-  background:#000c;align-items:center;
-  justify-content:center;padding:18px;
-}
-.modal-box{
-  width:100%;max-width:420px;background:var(--panel);
-  border:1px solid #333;border-radius:16px;padding:18px;
-}
-.modal-box input{
-  width:100%;padding:12px;background:#080808;
-  color:white;border:1px solid #444;border-radius:9px;margin:7px 0;
-}
-.primary{
-  width:100%;border:0;border-radius:9px;
-  background:var(--red);color:white;padding:12px;
-  font-weight:bold;margin-top:10px;
-}
-.close{
-  float:left;background:none;border:0;color:#aaa;font-size:22px;
-}
+.page{display:none}.page.active{display:block}
+.pad{padding:18px}
+.ptitle{text-align:center;font-size:19px;font-weight:bold;padding:16px;position:relative}
+.back{position:absolute;right:18px;font-size:26px;cursor:pointer}
+input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:1px solid #444;font-size:16px;background:#111}
+.primary{width:100%;border:0;border-radius:9px;background:var(--red);padding:13px;font-weight:bold;margin-top:10px;cursor:pointer}
+.grey{background:#262626}
+.card{border:1px solid #333;padding:34px 24px;margin:70px 18px;text-align:center;border-radius:16px}
+#preview{width:100%;border-radius:10px;display:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid div,.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:radial-gradient(circle,#541018,#171010);display:grid;place-items:center;font-size:24px}
+.big{width:96px;height:96px;flex-basis:96px;font-size:38px}
+.stats{display:flex;justify-content:space-around;text-align:center;flex:1}
+.prow{display:flex;align-items:center;gap:20px;padding:18px}
+.row{display:flex;align-items:center;gap:13px;padding:13px 18px}
+.row small{color:#aaa;display:block}
+#commentsBox,#storyBox{position:fixed;inset:0;background:#080808;z-index:20;display:none;flex-direction:column}
+#commentsList{flex:1;overflow-y:auto}
+.cbar{display:flex;gap:8px;padding:10px}.cbar input{flex:1}.cbar button{width:90px}
+#storyImg{flex:1;width:100%;object-fit:cover;background:radial-gradient(circle,#541018,#080808)}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="logo">Insta<span>Najaf</span></div>
-  <div class="top-actions">
-    <button class="icon-btn" onclick="showNotice('الإشعارات قريباً ❤️')">♡</button>
-    <button class="icon-btn" onclick="showNotice('الرسائل قريباً')">✉</button>
-  </div>
-</header>
-
-<section class="stories">
-  <div class="story" onclick="openStory('قصتك')">
-    <div class="story-ring add-story">
-      <div class="story-inner">＋</div>
-    </div>
-    قصتك
-  </div>
-  <div class="story" onclick="openStory('النجف')">
-    <div class="story-ring"><div class="story-inner">🕌</div></div>
-    النجف
-  </div>
-  <div class="story" onclick="openStory('الأصدقاء')">
-    <div class="story-ring"><div class="story-inner">👑</div></div>
-    الأصدقاء
-  </div>
-  <div class="story" onclick="openStory('علي')">
-    <div class="story-ring"><div class="story-inner">A</div></div>
-    علي
-  </div>
-  <div class="story" onclick="openStory('الحياة')">
-    <div class="story-ring"><div class="story-inner">🌹</div></div>
-    الحياة
-  </div>
-</section>
-
-<main id="feed">
-
-<article class="post">
-  <div class="post-head">
-    <div class="avatar">A</div>
-    <div class="user-info">
-      <div class="username">ali_najaf</div>
-      <div class="location">📍 النجف، العراق</div>
-    </div>
-    <button class="more">⋮</button>
-  </div>
-
-  <div class="placeholder-image">
-    يا حسين ❤️
-    <small>InstaNajaf • النجف الأشرف</small>
-  </div>
-
-  <div class="post-actions">
-    <button class="action" onclick="toggleLike(this)">♡</button>
-    <button class="action" onclick="showNotice('التعليقات قريباً')">○</button>
-    <button class="action" onclick="showNotice('تم تجهيز المشاركة')">➤</button>
-    <button class="action bookmark" onclick="toggleBookmark(this)">♧</button>
-  </div>
-  <div class="likes">أعجب بهذا المنشور ١٬٢٤٠ شخصاً</div>
-  <div class="caption"><strong>ali_najaf</strong> يا حسين.. ❤️</div>
-  <div class="comments">عرض كل ٣٢ تعليقاً</div>
-  <div class="time">قبل ساعتين</div>
-</article>
-
-<article class="post">
-  <div class="post-head">
-    <div class="avatar">T</div>
-    <div class="user-info">
-      <div class="username">tech_iraq</div>
-      <div class="location">📍 العراق</div>
-    </div>
-    <button class="more">⋮</button>
-  </div>
-
-  <div class="placeholder-image">
-    عالم التقنية
-    <small>كل جديد في عالم التكنولوجيا</small>
-  </div>
-
-  <div class="post-actions">
-    <button class="action" onclick="toggleLike(this)">♡</button>
-    <button class="action" onclick="showNotice('التعليقات قريباً')">○</button>
-    <button class="action" onclick="showNotice('تم تجهيز المشاركة')">➤</button>
-    <button class="action bookmark" onclick="toggleBookmark(this)">♧</button>
-  </div>
-  <div class="likes">أعجب بهذا المنشور ٨٦٠ شخصاً</div>
-  <div class="caption"><strong>tech_iraq</strong> التقنية تجمعنا 🖤</div>
-  <div class="comments">عرض كل ١٨ تعليقاً</div>
-  <div class="time">قبل ٥ ساعات</div>
-</article>
-
-</main>
-
-<div class="bottom-nav">
-  <button class="nav-btn active" onclick="setTab(this,'الرئيسية')">⌂</button>
-  <button class="nav-btn" onclick="setTab(this,'استكشاف')">⌕</button>
-  <button class="nav-btn" onclick="openCreate()">＋</button>
-  <button class="nav-btn" onclick="setTab(this,'الفيديوهات')">▣</button>
-  <button class="nav-btn" onclick="setTab(this,'حسابك')">👤</button>
+<div id="loginPage" class="card">
+ <div class="logo" style="font-size:42px">Insta<span>Najaf</span></div>
+ <p>تسجيل الدخول 📍 النجف الأشرف</p>
+ <button class="primary" onclick="googleLogin()">الدخول بجوجل</button>
+ <p id="msg"></p>
 </div>
 
-<div class="notice" id="notice"></div>
+<div id="app" style="display:none">
+<header class="topbar" id="topbar">
+ <div class="logo">Insta<span>Najaf</span></div>
+ <div class="top-actions">
+  <button class="icon-btn" onclick="show('notif')">♡<span class="badge">10</span></button>
+  <button class="icon-btn" onclick="show('chat')">✉</button>
+ </div>
+</header>
 
-<div class="modal" id="createModal">
-  <div class="modal-box">
-    <button class="close" onclick="closeCreate()">×</button>
-    <h3>إضافة منشور جديد</h3>
-    <input id="postCaption" type="text" placeholder="اكتب وصف المنشور...">
-    <input id="postImage" type="url" placeholder="رابط الصورة (اختياري)">
-    <button class="primary" onclick="addPost()">نشر</button>
+<section id="home" class="page active">
+ <div class="stories" id="stories"></div>
+ <main id="posts"></main>
+</section>
+
+<section id="search" class="page">
+ <div class="ptitle">استكشاف</div>
+ <div class="pad" style="padding-top:0"><input placeholder="🔍 ابحث عن..."></div>
+ <div class="grid" id="explore"></div>
+</section>
+
+<section id="add" class="page">
+ <div class="ptitle"><span class="back" onclick="show('home')">›</span>إضافة منشور جديد</div>
+ <div class="pad">
+  <input type="file" accept="image/*" onchange="pick(event)">
+  <img id="preview">
+  <textarea id="postText" rows="3" placeholder="اكتب وصف المنشور..."></textarea>
+  <input placeholder="📍 إضافة موقع">
+  <button class="primary" onclick="addPost()">نشر</button>
+  <p id="addMsg"></p>
+ </div>
+</section>
+
+<section id="chat" class="page">
+ <div class="ptitle"><span class="back" onclick="show('home')">›</span>الرسائل</div>
+ <div id="chatList"></div>
+</section>
+
+<section id="notif" class="page">
+ <div class="ptitle"><span class="back" onclick="show('home')">›</span>الإشعارات</div>
+ <div id="notifList"></div>
+</section>
+
+<section id="profile" class="page">
+ <div class="ptitle" id="pName2"></div>
+ <div class="prow">
+  <div class="avatar big" id="pAvatar">ع</div>
+  <div class="stats">
+   <div><b id="count">0</b><br>منشور</div>
+   <div><b>0</b><br>متابِع</div>
+   <div><b>0</b><br>يتابع</div>
   </div>
+ </div>
+ <div class="pad" style="padding-top:0">
+  <b id="pName"></b><br><small style="color:#999">📍 النجف، العراق</small>
+  <div style="display:flex;gap:8px">
+   <button class="primary grey">تعديل الملف</button>
+   <button class="primary grey" onclick="auth.signOut()">تسجيل خروج</button>
+  </div>
+ </div>
+ <div class="grid" id="myGrid"></div>
+</section>
+
+<div class="bottom-nav">
+ <button class="nav-btn active" onclick="show('home',this)">⌂</button>
+ <button class="nav-btn" onclick="show('search',this)">⌕</button>
+ <button class="nav-btn" onclick="show('add',this)">＋</button>
+ <button class="nav-btn" onclick="show('chat',this)">▣</button>
+ <button class="nav-btn" onclick="show('profile',this)">👤</button>
+</div>
+</div>
+
+<div id="commentsBox">
+ <div class="ptitle"><span class="back" onclick="commentsBox.style.display='none'">›</span>التعليقات</div>
+ <div id="commentsList"></div>
+ <div class="cbar"><input id="commentText" placeholder="أضف تعليقاً..."><button class="primary" onclick="sendComment()">نشر</button></div>
+</div>
+
+<div id="storyBox">
+ <div class="ptitle"><span class="back" onclick="storyBox.style.display='none'">›</span><span id="storyName"></span></div>
+ <img id="storyImg">
 </div>
 
 <script>
-let noticeTimer;
+const firebaseConfig={
+ apiKey:"AIzaSyCeuHBwDLE5JSh7hyIiO7kTiL1snNDgJFI",
+ authDomain:"instanajaf-8331b.firebaseapp.com",
+ projectId:"instanajaf-8331b",
+ storageBucket:"instanajaf-8331b.firebasestorage.app",
+ messagingSenderId:"793014996377",
+ appId:"1:793014996377:web:505e11257e1c906b2d1708"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+let user=null,myName="",imgData="",currentPost=null,unsub=null,allPosts=[];
 
-function showNotice(message){
-  const el=document.getElementById('notice');
-  el.textContent=message;
-  el.style.display='block';
-  clearTimeout(noticeTimer);
-  noticeTimer=setTimeout(()=>el.style.display='none',2200);
+function show(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ topbar.style.display=id=="home"?"flex":"none";
+ if(btn){document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+ window.scrollTo(0,0);
 }
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){msg.textContent=e.message}}
 
-function toggleLike(button){
-  const liked=button.classList.toggle('liked');
-  button.textContent=liked?'♥':'♡';
-  const likes=button.closest('.post').querySelector('.likes');
-  likes.textContent=liked?'أعجبك هذا المنشور ❤️':'أعجب بهذا المنشور';
-}
-
-function toggleBookmark(button){
-  const saved=button.classList.toggle('liked');
-  button.textContent=saved?'▣':'♧';
-  showNotice(saved?'تم حفظ المنشور':'تم إلغاء الحفظ');
-}
-
-function openStory(name){
-  showNotice('قصة '+name+' — قريباً');
-}
-
-function setTab(button,name){
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
-  if(name!=='الرئيسية'){
-    showNotice(name+' — هذه الصفحة قيد التطوير');
-  }else{
-    document.getElementById('feed').scrollIntoView({behavior:'smooth'});
-  }
-}
-
-function openCreate(){
-  document.getElementById('createModal').style.display='flex';
-}
-
-function closeCreate(){
-  document.getElementById('createModal').style.display='none';
-}
-
-function addPost(){
-  const caption=document.getElementById('postCaption').value.trim();
-  const image=document.getElementById('postImage').value.trim();
-
-  if(!caption&&!image){
-    showNotice('اكتب وصفاً أو أضف رابط صورة');
-    return;
-  }
-
-  const article=document.createElement('article');
-  article.className='post';
-
-  const head=document.createElement('div');
-  head.className='post-head';
-  head.innerHTML='<div class="avatar">A</div><div class="user-info"><div class="username">ali_najaf</div><div class="location">📍 النجف، العراق</div></div>';
-
-  if(image){
-    const img=document.createElement('img');
-    img.className='post-image';
-    img.src=image;
-    img.alt='صورة المنشور';
-    article.append(head,img);
-  }else{
-    const placeholder=document.createElement('div');
-    placeholder.className='placeholder-image';
-    placeholder.textContent='InstaNajaf ❤️';
-    article.append(head,placeholder);
-  }
-
-  const actions=document.createElement('div');
-  actions.className='post-actions';
-
-  const like=document.createElement('button');
-  like.className='action';
-  like.textContent='♡';
-  like.onclick=()=>toggleLike(like);
-
-  const comment=document.createElement('button');
-  comment.className='action';
-  comment.textContent='○';
-  comment.onclick=()=>showNotice('التعليقات قريباً');
-
-  actions.append(like,comment);
-  article.append(actions);
-
-  const text=document.createElement('div');
-  text.className='caption';
-  const username=document.createElement('strong');
-  username.textContent='ali_najaf';
-  text.append(username,document.createTextNode(' '+caption));
-  article.append(text);
-
-  const time=document.createElement('div');
-  time.className='time';
-  time.textContent='الآن';
-  article.append(time);
-
-  document.getElementById('feed').prepend(article);
-  document.getElementById('postCaption').value='';
-  document.getElementById('postImage').value='';
-  closeCreate();
-  showNotice('تمت إضافة المنشور');
-}
-
-document.getElementById('createModal').addEventListener('click',function(e){
-  if(e.target.id==='createModal')closeCreate();
+auth.onAuthStateChanged(u=>{
+ user=u;
+ loginPage.style.display=u?"none":"block";
+ app.style.display=u?"block":"none";
+ if(!u)return;
+ myName=u.displayName||"مستخدم";
+ pName.textContent=myName;pName2.textContent=myName;
+ pAvatar.innerHTML=u.photoURL?`<img src="${u.photoURL}">`:myName[0];
+ loadPosts();
 });
-</script>
 
+function pick(e){
+ const f=e.target.files[0];if(!f)return;
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement("canvas"),s=Math.min(1,900/img.width);
+  c.width=img.width*s;c.height=img.height*s;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  imgData=c.toDataURL("image/jpeg",.72);
+  preview.src=imgData;preview.style.display="block";
+ };
+ img.src=URL.createObjectURL(f);
+}
+
+async function addPost(){
+ if(!imgData&&!postText.value.trim())return;
+ addMsg.textContent="جاري النشر...";
+ await db.collection("posts").add({text:postText.value,image:imgData,name:myName,photo:user.photoURL||"",uid:user.uid,likedBy:[],time:Date.now()});
+ postText.value="";imgData="";preview.style.display="none";addMsg.textContent="";show("home");
+}
+
+async function like(id,liked){
+ await db.collection("posts").doc(id).update({likedBy:liked?firebase.firestore.FieldValue.arrayRemove(user.uid):firebase.firestore.FieldValue.arrayUnion(user.uid)});
+}
+
+function openStory(uid){
+ const p=allPosts.find(x=>x.uid==uid&&x.image)||allPosts.find(x=>x.uid==uid);
+ if(!p)return;
+ storyName.textContent=p.name;storyImg.src=p.image||"";
+ storyBox.style.display="flex";
+}
+
+function openComments(id){
+ currentPost=id;commentsBox.style.display="flex";
+ if(unsub)unsub();
+ unsub=db.collection("posts").doc(id).collection("comments").orderBy("time").onSnapshot(s=>{
+  commentsList.innerHTML=s.empty?'<p style="text-align:center;color:#888">لا توجد تعليقات بعد</p>':"";
+  s.forEach(d=>{const c=d.data();
+   commentsList.innerHTML+=`<div class="row"><div class="avatar">${c.photo?`<img src="${c.photo}">`:c.name[0]}</div><div><b>${c.name}</b><small style="color:#fff;font-size:15px">${c.text}</small></div></div>`;
+  });
+ });
+}
+async function sendComment(){
+ if(!commentText.value.trim())return;
+ await db.collection("posts").doc(currentPost).collection("comments").add({text:commentText.value,name:myName,photo:user.photoURL||"",time:Date.now()});
+ commentText.value="";
+}
+
+function loadPosts(){
+ db.collection("posts").orderBy("time","desc").onSnapshot(s=>{
+  posts.innerHTML="";myGrid.innerHTML="";explore.innerHTML="";
+  notifList.innerHTML="";chatList.innerHTML="";allPosts=[];
+  let c=0,seen={};
+  const storyUsers=[{name:"قصتك",photo:user.photoURL,uid:user.uid,mine:true}];
+  s.forEach(d=>{
+   const p=d.data();allPosts.push(p);
+   const n=p.name||"مستخدم",liked=(p.likedBy||[]).includes(user.uid);
+   if(!seen[p.uid]&&p.uid!==user.uid){seen[p.uid]=1;storyUsers.push(p);
+    chatList.innerHTML+=`<div class="row"><div class="avatar">${p.photo?`<img src="${p.photo}">`:n[0]}</div><div><b>${n}</b><small>أرسل لك رسالة</small></div></div>`;
+   }
+   posts.innerHTML+=`<article class="post">
+    <div class="post-head"><div class="avatar">${p.photo?`<img src="${p.photo}">`:n[0]}</div>
+     <div class="user-info"><div class="username">${n}</div><div class="location">📍 النجف، العراق</div></div>
+     <button class="more">⋮</button></div>
+    ${p.image?`<img class="post-image" src="${p.image}">`:`<div class="placeholder-image">${p.text}</div>`}
+    <div class="post-actions">
+     <button class="action" style="color:${liked?"#ff1828":"#fff"}" onclick="like('${d.id}',${liked})">${liked?"♥":"♡"}</button>
+     <button class="action" onclick="openComments('${d.id}')">○</button>
+     <button class="action">➤</button>
+     <button class="action bookmark">♧</button>
+    </div>
+    <div class="likes">أعجب بهذا المنشور ${(p.likedBy||[]).length} شخصاً</div>
+    ${p.image&&p.text?`<div class="caption"><b>${n}</b> ${p.text}</div>`:""}
+   </article>`;
+   const cell=p.image?`<img src="${p.image}">`:`<div>❤️</div>`;
+   explore.innerHTML+=cell;
+   if(p.uid===user.uid){c++;myGrid.innerHTML+=cell;
+    if((p.likedBy||[]).length)notifList.innerHTML+=`<div class="row"><div class="avatar">❤️</div><div><b>إعجاب جديد</b><small>${p.likedBy.length} شخص أعجب بمنشورك</small></div></div>`;
+   }
+  });
+  count.textContent=c;
+  if(!notifList.innerHTML)notifList.innerHTML='<p style="text-align:center;color:#888;padding:30px">لا توجد إشعارات بعد</p>';
+  if(!chatList.innerHTML)chatList.innerHTML='<p style="text-align:center;color:#888;padding:30px">لا توجد رسائل بعد</p>';
+  stories.innerHTML=storyUsers.map(p=>`<div class="story" onclick="openStory('${p.uid}')"><div class="story-ring ${p.mine?"add-story":""}"><div class="story-inner">${p.photo?`<img src="${p.photo}">`:p.name[0]}</div></div>${p.mine?"قصتك":p.name}</div>`).join("");
+ });
+}
+</script>
 </body>
 </html>
