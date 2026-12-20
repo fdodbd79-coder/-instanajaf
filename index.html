@@ -4,74 +4,143 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>InstaNajaf</title>
-<style>
-body{font-family:sans-serif;background:#fafafa;margin:0;padding:15px}
-h1{text-align:center}
-button{background:#0095f6;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:16px}
-textarea{width:100%;height:80px;border:1px solid #ccc;border-radius:8px;padding:10px;box-sizing:border-box}
-.post{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin:12px 0}
-.post b{color:#0095f6}
-#user{text-align:center;margin:10px}
-</style>
-</head>
-<body>
-<h1>📸 InstaNajaf</h1>
-<div id="user">
-<button onclick="login()">تسجيل دخول بـ Google</button>
-</div>
-<div id="box" style="display:none">
-<textarea id="txt" placeholder="اكتب منشورك هنا..."></textarea>
-<br><br>
-<button onclick="publish()">نشر</button>
-</div>
-<div id="posts"></div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#fafafa;padding-bottom:70px}
+header{position:sticky;top:0;background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;z-index:5}
+.logo{font-size:28px;font-weight:bold;font-style:italic}
+.icons{font-size:24px;letter-spacing:12px}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:16px;background:#fff}
+.story{text-align:center;font-size:13px;min-width:70px}
+.ring{width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);margin:auto}
+.ring div{width:100%;height:100%;border-radius:50%;background:#eee;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+.post{background:#fff;margin:14px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.phead{display:flex;align-items:center;gap:10px;padding:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.pimg{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;padding:25px;text-align:center}
+.actions{font-size:27px;padding:10px 14px;letter-spacing:14px}
+.text{padding:0 14px 16px;line-height:1.7}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:13px;font-size:27px;z-index:5}
+.page{display:none;padding:18px}.page.active{display:block}
+input,textarea,button{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#0095f6;color:#fff;border:0;font-weight:bold}
+.card{background:#fff;padding:24px;border-radius:14px;margin-top:60px;border:1px solid #ddd}
+.center{text-align:center}.big{width:95px;height:95px;font-size:38px;margin:auto}
+.stats{display:flex;justify-content:space-around;text-align:center;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid div{aspect-ratio:1;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:30px}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="page active">
+ <div class="card center">
+  <div class="logo">InstaNajaf</div>
+  <p>أهلاً بيك بنجفنا 📍</p>
+  <button onclick="googleLogin()">الدخول بجوجل</button>
+  <p id="msg"></p>
+ </div>
+</div>
+
+<div id="app" style="display:none">
+<header><div class="icons">✉️ ➕ ❤️</div><div class="logo">InstaNajaf</div></header>
+
+<section id="home" class="page active" style="padding:0">
+ <div class="stories" id="stories"></div>
+ <div id="posts"></div>
+</section>
+
+<section id="search" class="page">
+ <input placeholder="🔍 بحث">
+ <div class="grid"><div>🕌</div><div>🌴</div><div>🏙️</div><div>☕</div><div>🌅</div><div>📸</div><div>🍽️</div><div>🚗</div><div>🎓</div></div>
+</section>
+
+<section id="add" class="page">
+ <h2>منشور جديد</h2>
+ <textarea id="postText" rows="5" placeholder="شنو ببالك؟"></textarea>
+ <button onclick="addPost()">نشر</button>
+</section>
+
+<section id="chat" class="page">
+ <h2>الرسائل</h2>
+ <div class="card" style="margin-top:10px">💬 أهلاً بيك بـ InstaNajaf</div>
+</section>
+
+<section id="profile" class="page center">
+ <div class="avatar big" id="pAvatar">ع</div>
+ <h2 id="pName">مستخدم</h2>
+ <div class="stats"><div><b id="count">0</b><br>منشور</div><div><b>0</b><br>متابِع</div><div><b>0</b><br>يتابع</div></div>
+ <button onclick="auth.signOut()">تسجيل خروج</button>
+ <div class="grid" id="myGrid"></div>
+</section>
+
+<nav>
+ <span onclick="show('home')">🏠</span>
+ <span onclick="show('search')">🔍</span>
+ <span onclick="show('add')">➕</span>
+ <span onclick="show('chat')">💬</span>
+ <span onclick="show('profile')">👤</span>
+</nav>
+</div>
+
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCeuHBwDLE5JSh7hyIiO7kTiL1snNDgJFI",
-  authDomain: "instanajaf-8331b.firebaseapp.com",
-  projectId: "instanajaf-8331b",
-  storageBucket: "instanajaf-8331b.firebasestorage.app",
-  messagingSenderId: "793014996377",
-  appId: "1:793014996377:web:505e11257e1c906b2d1708"
+const firebaseConfig={
+ apiKey:"AIzaSyCeuHBwDLE5JSh7hyIiO7kTiL1snNDgJFI",
+ authDomain:"instanajaf-8331b.firebaseapp.com",
+ projectId:"instanajaf-8331b",
+ storageBucket:"instanajaf-8331b.firebasestorage.app",
+ messagingSenderId:"793014996377",
+ appId:"1:793014996377:web:505e11257e1c906b2d1708"
 };
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let me = null;
+const auth=firebase.auth(),db=firebase.firestore();
+let user=null,myName="مستخدم";
 
-function login(){
-  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-  .catch(e => alert(e.message));
-}
-auth.onAuthStateChanged(u => {
-  me = u;
-  if(u){
-    document.getElementById('user').innerHTML = "هلا " + u.displayName;
-    document.getElementById('box').style.display = "block";
-  }
+const names=["قصتك","أحمد","سارة","حسين","زهراء","محمد","نور"];
+document.getElementById("stories").innerHTML=names.map((n,i)=>`<div class="story"><div class="ring"><div>${i==0?"+":"👤"}</div></div>${n}</div>`).join("");
+
+function show(id){document.querySelectorAll("#app .page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active")}
+async function googleLogin(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){document.getElementById("msg").textContent=e.message}}
+
+auth.onAuthStateChanged(u=>{
+ user=u;
+ document.getElementById("loginPage").style.display=u?"none":"block";
+ document.getElementById("app").style.display=u?"block":"none";
+ if(u){
+  myName=u.displayName||"مستخدم";
+  document.getElementById("pName").textContent=myName;
+  document.getElementById("pAvatar").innerHTML=u.photoURL?`<img src="${u.photoURL}">`:myName[0];
+  loadPosts();
+ }
 });
-function publish(){
-  const t = document.getElementById('txt').value.trim();
-  if(!t) return;
-  db.collection("posts").add({
-    text: t,
-    name: me.displayName,
-    uid: me.uid,
-    time: firebase.firestore.FieldValue.serverTimestamp()
-  }).then(() => document.getElementById('txt').value = "");
+
+async function addPost(){
+ const t=document.getElementById("postText");
+ if(!t.value.trim())return;
+ await db.collection("posts").add({text:t.value,name:myName,photo:user.photoURL||"",uid:user.uid,likes:0,time:Date.now()});
+ t.value="";show("home");
 }
-db.collection("posts").orderBy("time","desc").onSnapshot(s => {
-  let h = "";
-  s.forEach(d => {
-    const p = d.data();
-    h += `<div class="post"><b>${p.name||""}</b><p>${p.text||""}</p></div>`;
+
+function loadPosts(){
+ db.collection("posts").orderBy("time","desc").onSnapshot(s=>{
+  const box=document.getElementById("posts"),grid=document.getElementById("myGrid");
+  box.innerHTML="";grid.innerHTML="";let c=0;
+  s.forEach(d=>{
+   const p=d.data(),n=p.name||"مستخدم";
+   box.innerHTML+=`<div class="post">
+    <div class="phead"><div class="avatar">${p.photo?`<img src="${p.photo}">`:n[0]}</div><b>${n}</b></div>
+    <div class="pimg">${p.text}</div>
+    <div class="actions">🤍 💬 ✈️</div>
+    <div class="text"><b>${n}</b> ${p.text}</div></div>`;
+   if(p.uid===user.uid){c++;grid.innerHTML+=`<div>📝</div>`}
   });
-  document.getElementById('posts').innerHTML = h;
-});
+  document.getElementById("count").textContent=c;
+ });
+}
 </script>
 </body>
 </html>
