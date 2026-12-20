@@ -55,3 +55,20 @@ input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:22px;border:1p
 <div class="pad"><input type="file" accept="image/*" onchange="pick(event)"><img id="preview">
 <textarea id="postText" placeholder="اكتب وصف المنشور..."></textarea>
 <button class="primary" onclick="addPost()">نشر</
+<button class="primary" onclick="addPost()">نشر</button><p id="addMsg"></p></div></section>
+<section id="chat" class="page"><div class="ptitle"><span class="back" onclick="show('home')">›</span>الرسائل ✉</div><div id="chatList"></div></section>
+<section id="notif" class="page"><div class="ptitle"><span class="back" onclick="show('home')">›</span>الإشعارات</div><div id="notifList"></div></section>
+<section id="profile" class="page"><div class="ptitle"><span id="pUsername"></span><span class="gear" onclick="show('settings')">⚙️</span></div>
+<div class="prow"><div class="avatar big" id="pAvatar"></div><div class="stats">
+<div><b id="count">0</b><br>منشور</div><div><b id="followersCount">0</b><br>متابِع</div><div><b id="followingCount">0</b><br>يتابع</div></div></div>
+<div class="pad" style="padding-top:0"><b id="pName"></b><br><small id="pBio"></small><br><small style="color:#999">📍 النجف</small>
+<div style="display:flex;gap:8px"><button class="primary grey" onclick="show('settings')">تعديل الملف</button>
+<button class="primary grey" onclick="alert('يوزرك @'+me.username)">مشاركة الملف</button></div></div>
+<div class="grid" id="myGrid"></div></section>
+<section id="settings" class="page"><div class="ptitle"><span class="back" onclick="show('profile')">›</span>الإعدادات ⚙️</div>
+<div class="pad">الاسم<input id="setName">اليوزرنيم<input id="setUsername" dir="ltr">النبذة<textarea id="setBio"></textarea>
+<button class="primary" onclick="saveSettings()">حفظ</button><p id="setMsg"></p>
+<button class="primary grey" onclick="auth.signOut()">تسجيل خروج</button></div></section>
+<nav><button class="nav-btn active" onclick="show('home',this)">⌂</button><button class="nav-btn" onclick="show('search',this)">⌕</button>
+<button class="nav-btn" onclick="show('add',this)">＋</button><button class="nav-btn" onclick="show('chat',this)">✉</button>
+<button class="nav-btn" onclick="show('profile',this)">👤</button></nav></div>
