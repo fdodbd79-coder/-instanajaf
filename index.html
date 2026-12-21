@@ -177,3 +177,36 @@ count.textContent=c;
 if(!notifList.innerHTML)notifList.innerHTML='<p style="text-align:center;color:#888;padding:30px">لا توجد إشعارات</p>';
 stories.innerHTML=storyUsers.map(p=>`<div class="story" onclick="openStory('${p.uid}')"><div class="ring ${p.mine?"plus":""}"><div>${p.photo?`<img src="${p.photo}">`:p.name[0]}</div></div>${p.mine?"قصتك":"@"+(p.username||p.name)}</div>`).join("")})}
 </script></body></html>
+<script>
+document.querySelectorAll("button,.ptitle").forEach(e=>{if(e.textContent.includes("✉"))e.innerHTML=e.innerHTML.replaceAll("✉","➤")});
+const fileInput=document.querySelector('input[type=file]');fileInput.accept="image/*,video/*";
+let vidData="";const vPrev=document.createElement("video");vPrev.controls=true;vPrev.style.cssText="width:100%;border-radius:16px;display:none";preview.after(vPrev);
+pick=function(e){const f=e.target.files[0];if(!f)return;
+if(f.type.startsWith("video")){if(f.size>700000){addMsg.textContent="الفيديو كبير، اختر فيديو قصير أقل من ٧٠٠ كيلوبايت";return}
+const r=new FileReader();r.onload=()=>{vidData=r.result;imgData="";vPrev.src=vidData;vPrev.style.display="block";preview.style.display="none"};r.readAsDataURL(f);return}
+vidData="";vPrev.style.display="none";const img=new Image();img.onload=()=>{
+const c=document.createElement("canvas"),s=Math.min(1,900/img.width);c.width=img.width*s;c.height=img.height*s;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);imgData=c.toDataURL("image/jpeg",.72);
+preview.src=imgData;preview.style.display="block"};img.src=URL.createObjectURL(f)};
+addPost=async function(){if(!imgData&&!vidData&&!postText.value.trim())return;addMsg.textContent="جاري النشر...";
+await db.collection("posts").add({text:postText.value,image:imgData,video:vidData,name:me.name,username:me.username,photo:me.photo||"",uid:user.uid,likedBy:[],time:Date.now()});
+postText.value="";imgData="";vidData="";preview.style.display="none";vPrev.style.display="none";addMsg.textContent="";show("home")};
+const oldLoad=loadPosts;
+loadPosts=function(){db.collection("posts").orderBy("time","desc").onSnapshot(s=>{
+posts.innerHTML="";myGrid.innerHTML="";explore.innerHTML="";notifList.innerHTML="";allPosts=[];let c=0,seen={};
+const storyUsers=[{name:"قصتك",photo:me.photo,uid:user.uid,mine:true}];
+s.forEach(d=>{const p=d.data();p.id=d.id;allPosts.push(p);const n=p.username?"@"+p.username:p.name,liked=(p.likedBy||[]).includes(user.uid);
+if(!seen[p.uid]&&p.uid!==user.uid){seen[p.uid]=1;storyUsers.push(p)}
+posts.innerHTML+=`<article class="post"><div class="phead" onclick="openUser('${p.uid}')"><div class="avatar">${p.photo?`<img src="${p.photo}">`:p.name[0]}</div><div style="flex:1"><b>${n}</b><br><small style="color:#999">📍 النجف</small></div></div>
+${p.video?`<video class="pimg" src="${p.video}" controls playsinline></video>`:p.image?`<img class="pimg" src="${p.image}">`:`<div class="ptext">${p.text}</div>`}
+<div class="actions"><button class="action" style="color:${liked?"#ff1828":"#fff"}" onclick="like('${d.id}',${liked})">${liked?"♥":"♡"}</button>
+<button class="action" onclick="openComments('${d.id}')">○</button><button class="action" onclick="show('chat')">➤</button>
+<button class="action save">♧</button></div><div class="likes">${(p.likedBy||[]).length} إعجاب</div>
+${(p.image||p.video)&&p.text?`<div class="caption"><b>${n}</b> ${p.text}</div>`:""}</article>`;
+const cell=p.video?"<div>▶️</div>":p.image?`<img src="${p.image}">`:"<div>❤️</div>";explore.innerHTML+=cell;
+if(p.uid===user.uid){c++;myGrid.innerHTML+=cell;
+if((p.likedBy||[]).length)notifList.innerHTML+=`<div class="row"><div class="avatar">❤️</div><div><b>إعجاب جديد</b><small>${p.likedBy.length} أعجب بمنشورك</small></div></div>`}});
+count.textContent=c;
+if(!notifList.innerHTML)notifList.innerHTML='<p style="text-align:center;color:#888;padding:30px">لا توجد إشعارات</p>';
+stories.innerHTML=storyUsers.map(p=>`<div class="story" onclick="openStory('${p.uid}')"><div class="ring ${p.mine?"plus":""}"><div>${p.photo?`<img src="${p.photo}">`:p.name[0]}</div></div>${p.mine?"قصتك":"@"+(p.username||p.name)}</div>`).join("")})};
+</script>
