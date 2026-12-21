@@ -59,3 +59,7 @@ let vidFile=null;const oldPick=pick;
 pick=function(e){const f=e.target.files[0];if(!f)return;if(f.type.startsWith("video")){if(f.size>50000000){addMsg.textContent="الفيديو أكبر من 50 ميغا";return}vidFile=f;vidData="";imgData="";vPreview.src=URL.createObjectURL(f);vPreview.style.display="block";preview.style.display="none";addMsg.textContent="";return}vidFile=null;oldPick(e)};
 addPost=async function(){if(!imgData&&!vidFile&&!postText.value.trim())return;addMsg.textContent="جاري النشر... ⏳";let videoUrl="";if(vidFile){const path=Date.now()+"."+(vidFile.name.split(".").pop()||"mp4");const{error}=await sb.storage.from("videos").upload(path,vidFile);if(error){addMsg.textContent="خطأ بالرفع: "+error.message;return}videoUrl=sb.storage.from("videos").getPublicUrl(path).data.publicUrl}await db.collection("posts").add({text:postText.value,image:imgData,video:videoUrl,name:me.name,username:me.username,photo:me.photo||"",uid:user.uid,likedBy:[],time:Date.now()});postText.value="";imgData="";vidFile=null;preview.style.display="none";vPreview.style.display="none";addMsg.textContent="";show("home")};
 </script></body></html>
+<script>
+const _f=sb.storage.from.bind(sb.storage);
+sb.storage.from=function(){return _f("VIDEOS")};
+</script></body></html>
