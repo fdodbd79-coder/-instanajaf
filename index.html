@@ -1,394 +1,184 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090c">
-<meta name="description" content="InstaNajaf — شارك لحظاتك وتواصل مع العالم">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
 <title>InstaNajaf</title>
 <style>
-:root{--bg:#09090c;--panel:#141419;--panel2:#1c1c23;--red:#ff2947;--muted:#92929e;--line:#292932;--white:#f7f7fa}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 80% -15%,#45101d 0,transparent 38%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.shell{max-width:720px;margin:auto;padding-bottom:88px}
-.top{position:sticky;top:0;z-index:5;background:#09090ceF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:25px;font-weight:900;letter-spacing:-1px}
-.brand span{color:var(--red)}
-.tag{font-size:11px;color:var(--muted);margin-top:3px}
-.topicon{border:1px solid var(--line);background:var(--panel);color:white;border-radius:13px;padding:9px 12px}
-main{padding:16px}
-.hero{padding:18px;border:1px solid #51202a;border-radius:22px;background:linear-gradient(120deg,#271018,#17131a 65%,#17171d);margin-bottom:18px}
-.hero h1{font-size:23px;margin:0 0 8px}
-.hero p{color:#c4b7bd;font-size:13px;line-height:1.8;margin:0}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
-.sectionhead h2{font-size:17px;margin:0}
-.muted{color:var(--muted);font-size:12px}
-.stories{display:flex;gap:13px;overflow:auto;padding:3px 1px 12px}
-.story{min-width:67px;text-align:center;font-size:11px;color:#ddd}
-.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(140deg,#ffb13b,#ff2947,#9b4dff);margin:0 auto 6px}
-.ring div{height:100%;border-radius:50%;background:var(--panel2);display:grid;place-items:center;border:3px solid var(--bg);font-size:23px}
-.composer,.post,.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px;margin-bottom:14px}
-.composer textarea,.field{width:100%;background:#0d0d12;border:1px solid var(--line);border-radius:13px;color:white;padding:12px;outline:none;resize:vertical}
-.composer textarea:focus,.field:focus{border-color:#a52b40}
-.btn{border:0;border-radius:12px;padding:11px 15px;color:white;background:var(--red);font-weight:bold}
-.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
-.btnrow{display:flex;gap:8px;align-items:center;margin-top:10px}
-.posthead{display:flex;align-items:center;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#54202c,#24242c);font-weight:bold;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.postname{font-weight:bold;font-size:13px}
-.postloc{font-size:11px;color:var(--muted);margin-top:4px}
-.postbody{line-height:1.8;font-size:14px;margin:12px 1px}
-.postmedia{width:100%;max-height:520px;object-fit:cover;border-radius:13px;background:#050507}
-.postactions{display:flex;gap:9px;margin-top:10px}
-.postactions button{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:11px;padding:8px 12px}
-.postactions button.liked{color:#ff4560;border-color:#77303d}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#0b0b10f2;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom))}
-.nav{width:min(720px,100%);display:flex;justify-content:space-around}
-.nav button{background:none;border:0;color:#888;font-size:21px;padding:8px 14px;border-radius:12px}
-.nav button.active{color:white;background:#35141d}
-.page{display:none}
-.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.grid>*{aspect-ratio:1;object-fit:cover;width:100%;background:var(--panel2);border-radius:7px}
-.notice{padding:25px;text-align:center;color:var(--muted);font-size:13px}
-.profiletop{display:flex;gap:20px;align-items:center;padding:16px 4px}
-.stats{display:flex;gap:20px;text-align:center;font-size:12px;color:var(--muted)}
-.stats b{display:block;color:white;font-size:18px;margin-bottom:4px}
-.login{max-width:430px;margin:12vh auto;padding:24px}
-.login .brand{font-size:36px}
-.login p{color:var(--muted);line-height:1.8}
-.field{margin:7px 0}
-.hide{display:none!important}
-.toast{color:#ff9cac;font-size:12px;margin-top:10px;min-height:18px}
-@media(min-width:650px){main{padding:22px}.hero{padding:24px}.post{padding:17px}}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,Tahoma,sans-serif}
+header{background:#151515;padding:18px;text-align:center;border-bottom:1px solid #333}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#e53945}
+main{max-width:600px;margin:20px auto;padding:12px}
+.card{background:#171717;border:1px solid #333;border-radius:14px;padding:16px;margin-bottom:15px}
+h2{font-size:20px}
+input,textarea{width:100%;padding:13px;margin:7px 0;background:#090909;border:1px solid #444;border-radius:9px;color:white;font-size:16px}
+textarea{min-height:100px}
+button{background:#e53945;color:white;border:0;border-radius:9px;padding:12px 18px;font-size:15px;font-weight:bold;margin:5px;cursor:pointer}
+.secondary{background:#333}
+.hidden{display:none}
+.muted{color:#aaa;font-size:13px}
+.post{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+#status{text-align:center;padding:12px;color:#ffaaaa}
 </style>
-</head>
-<body>
-<div id="login" class="login panel">
-<div class="brand">Insta<span>Najaf</span></div>
-<p>مساحتك لمشاركة اللحظات والتواصل — من النجف إلى العالم.</p>
-<button class="btn" style="width:100%" onclick="loginGoogle()">الدخول بواسطة Google</button>
-<input id="email" class="field" type="email" placeholder="البريد الإلكتروني">
-<button class="btn secondary" style="width:100%" onclick="emailLogin()">إرسال رابط الدخول</button>
-<div id="loginMsg" class="toast"></div>
-</div>
-
-<div id="app" class="shell hide">
-<header class="top">
-<div>
-<div class="brand">Insta<span>Najaf</span></div>
-<div class="tag">لحظتك… قصتك… عالمك</div>
-</div>
-<button class="topicon" onclick="switchPage('alerts')">♡</button>
-</header>
-
-<main>
-<section id="feed" class="page active">
-<div class="hero">
-<h1>أهلاً بك في مجتمعك ✦</h1>
-<p>شارك صورك وأفكارك، اكتشف أشخاصاً جدد، وخلي لحظاتك توصل للعالم.</p>
-</div>
-<div class="sectionhead"><h2>القصص</h2><span class="muted">لحظات سريعة</span></div>
-<div id="stories" class="stories">
-<div class="story"><div class="ring"><div>＋</div></div>قصتك</div>
-</div>
-<div class="sectionhead"><h2>آخر المنشورات</h2><span class="muted">الموجز</span></div>
-<div id="posts"><div class="notice">سجّل الدخول حتى تشوف المنشورات.</div></div>
-</section>
-
-<section id="discover" class="page">
-<div class="sectionhead"><h2>اكتشف المجتمع</h2></div>
-<input id="search" class="field" placeholder="ابحث عن اسم مستخدم..." oninput="searchUsers()">
-<div id="users"></div>
-<div class="sectionhead"><h2>استكشف المنشورات</h2></div>
-<div id="explore" class="grid"></div>
-</section>
-
-<section id="create" class="page">
-<div class="sectionhead"><h2>إنشاء منشور جديد</h2></div>
-<div class="composer">
-<textarea id="caption" rows="4" placeholder="شنو تحب تشارك اليوم؟"></textarea>
-<input id="media" class="field" type="file" accept="image/*,video/*">
-<div id="preview"></div>
-<div class="btnrow"><button class="btn" onclick="publish()">نشر المنشور</button></div>
-<div id="postMsg" class="toast"></div>
-</div>
-</section>
-
-<section id="inbox" class="page">
-<div class="sectionhead"><h2>الرسائل</h2></div>
-<div class="notice">واجهة الرسائل جاهزة للتطوير والربط الآمن.</div>
-</section>
-
-<section id="profile" class="page">
-<div class="sectionhead">
-<h2>ملفي الشخصي</h2>
-<button class="btn secondary" onclick="switchPage('settings')">الإعدادات</button>
-</div>
-<div class="profiletop">
-<div class="avatar" id="myAvatar">IN</div>
-<div>
-<b id="myName">مستخدم InstaNajaf</b>
-<div class="muted" id="myHandle"></div>
-<div class="stats">
-<span><b id="myPosts">0</b>منشور</span>
-<span><b id="myFollowers">0</b>متابع</span>
-<span><b id="myFollowing">0</b>يتابع</span>
-</div>
-</div>
-</div>
-<p id="myBio" class="muted"></p>
-<div id="myGrid" class="grid"></div>
-</section>
-
-<section id="settings" class="page">
-<div class="sectionhead"><h2>إعدادات الحساب</h2></div>
-<div class="panel">
-<input id="name" class="field" placeholder="الاسم">
-<input id="username" class="field" placeholder="اسم المستخدم">
-<textarea id="bio" class="field" placeholder="نبذة قصيرة"></textarea>
-<button class="btn" onclick="saveProfile()">حفظ التغييرات</button>
-<button class="btn secondary" onclick="logout()">تسجيل الخروج</button>
-<div id="settingsMsg" class="toast"></div>
-</div>
-</section>
-
-<section id="alerts" class="page">
-<div class="sectionhead"><h2>الإشعارات</h2></div>
-<div class="notice">ستظهر تفاعلات حسابك هنا بعد تفعيل نظام الإشعارات.</div>
-</section>
-</main>
-
-<nav class="bottom">
-<div class="nav">
-<button class="active" onclick="switchPage('feed',this)">⌂</button>
-<button onclick="switchPage('discover',this)">⌕</button>
-<button onclick="switchPage('create',this)">⊕</button>
-<button onclick="switchPage('inbox',this)">➤</button>
-<button onclick="switchPage('profile',this)">◉</button>
-</div>
-</nav>
-</div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<header>
+<div class="logo">Insta<span>Najaf</span></div>
+</header>
+
+<div id="status">جاري الاتصال...</div>
+
+<main>
+<section id="auth" class="card">
+<h2>أهلاً بك في InstaNajaf</h2>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="login()">تسجيل الدخول</button>
+<button onclick="signup()" class="secondary">إنشاء حساب</button>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<h2>إنشاء منشور</h2>
+<textarea id="postText" placeholder="شنو أخبارك؟"></textarea>
+<button onclick="publish()">نشر المنشور</button>
+<button onclick="logout()" class="secondary">تسجيل الخروج</button>
+</div>
+<div id="feed"></div>
+</section>
+</main>
 
 <script>
-firebase.initializeApp({
+const firebaseConfig = {
 apiKey:"AIzaSyCeuHBwDLE5JSh7hyIiO7kTiL1snNDgJFI",
 authDomain:"instanajaf-8331b.firebaseapp.com",
 projectId:"instanajaf-8331b",
 storageBucket:"instanajaf-8331b.firebasestorage.app",
 messagingSenderId:"793014996377",
 appId:"1:793014996377:web:505e11257e1c906b2d1708"
-});
+};
 
-const auth=firebase.auth(),db=firebase.firestore();
-let current=null,profile={},users=[],posts=[],picked=null;
-const $=id=>document.getElementById(id);
+const statusBox=document.getElementById("status");
 
-function switchPage(id,btn){
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-$(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else{
-const idx={feed:0,discover:1,create:2,inbox:3,profile:4}[id];
-if(idx!==undefined)document.querySelectorAll('.nav button')[idx].classList.add('active');
-}
-window.scrollTo(0,0);
+function msg(t){
+statusBox.textContent=t;
 }
 
-async function loginGoogle(){
-try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
-catch(e){$('loginMsg').textContent=e.message}
-}
+let auth,db;
 
-async function emailLogin(){
-let e=$('email').value.trim();
-if(!e.includes('@')){$('loginMsg').textContent='اكتب بريداً إلكترونياً صحيحاً';return}
 try{
-await auth.sendSignInLinkToEmail(e,{url:location.href,handleCodeInApp:true});
-localStorage.setItem('emailForSignIn',e);
-$('loginMsg').textContent='تم إرسال رابط الدخول إلى بريدك.';
-}catch(x){$('loginMsg').textContent=x.message}
+firebase.initializeApp(firebaseConfig);
+auth=firebase.auth();
+db=firebase.firestore();
+
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+auth.onAuthStateChanged(user=>{
+document.getElementById("auth").classList.toggle("hidden",!!user);
+document.getElementById("app").classList.toggle("hidden",!user);
+
+if(user){
+msg("أهلاً بك في InstaNajaf");
+loadPosts();
+}else{
+msg("سجّل الدخول للمتابعة");
+}
+});
+}catch(e){
+msg("خطأ Firebase: "+e.message);
 }
 
-if(auth.isSignInWithEmailLink(location.href)){
-let e=localStorage.getItem('emailForSignIn')||prompt('اكتب بريدك للتأكيد');
-auth.signInWithEmailLink(e,location.href)
-.then(()=>localStorage.removeItem('emailForSignIn'))
-.catch(x=>$('loginMsg').textContent=x.message);
-}
+async function login(){
+let email=document.getElementById("email").value.trim();
+let password=document.getElementById("password").value;
 
-auth.onAuthStateChanged(async u=>{
-current=u;
-$('login').classList.toggle('hide',!!u);
-$('app').classList.toggle('hide',!u);
-if(!u)return;
 try{
-let r=db.collection('users').doc(u.uid),d=await r.get();
-if(!d.exists)await r.set({
-uid:u.uid,
-name:u.displayName||'مستخدم',
-photo:u.photoURL||'',
-username:'user'+u.uid.slice(0,7),
-bio:'',
-followers:[],
-following:[]
-});
-r.onSnapshot(s=>{profile=s.data()||{};renderProfile()});
-db.collection('users').onSnapshot(s=>{
-users=s.docs.map(x=>x.data());
-searchUsers();
-});
-db.collection('posts').orderBy('time','desc').limit(60).onSnapshot(s=>{
-posts=s.docs.map(x=>({...x.data(),id:x.id}));
-renderPosts();
-});
-}catch(e){$('loginMsg').textContent=e.message}
-});
-
-function renderProfile(){
-$('myName').textContent=profile.name||'مستخدم';
-$('myHandle').textContent='@'+(profile.username||'');
-$('myBio').textContent=profile.bio||'';
-$('myAvatar').textContent=(profile.name||'IN')[0];
-$('myPosts').textContent=posts.filter(p=>p.uid===current.uid).length;
-$('myFollowers').textContent=(profile.followers||[]).length;
-$('myFollowing').textContent=(profile.following||[]).length;
-$('name').value=profile.name||'';
-$('username').value=profile.username||'';
-$('bio').value=profile.bio||'';
-renderGrid();
+await auth.signInWithEmailAndPassword(email,password);
+msg("تم تسجيل الدخول");
+}catch(e){
+msg("خطأ: "+e.message);
+}
 }
 
-function renderPosts(){
-let mine=posts.filter(p=>p.uid===current.uid);
-$('posts').innerHTML=posts.map(p=>`
-<article class="post">
-<div class="posthead">
-<div class="avatar">${(p.name||'IN')[0]}</div>
-<div>
-<div class="postname">${esc(p.name||'مستخدم')} <span class="muted">@${esc(p.username||'')}</span></div>
-<div class="postloc">InstaNajaf · ${new Date(p.time||Date.now()).toLocaleDateString('ar-IQ')}</div>
-</div>
-</div>
-${p.text?`<div class="postbody">${esc(p.text)}</div>`:''}
-${p.image?`<img class="postmedia" src="${p.image}">`:''}
-${p.video?`<video class="postmedia" controls playsinline src="${p.video}"></video>`:''}
-<div class="postactions">
-<button class="${(p.likedBy||[]).includes(current.uid)?'liked':''}" onclick="likePost('${p.id}')">♥ ${(p.likedBy||[]).length}</button>
-<button onclick="alert('سيتم تفعيل التعليقات في التحديث القادم')">تعليق</button>
-<button onclick="alert('يمكنك مشاركة رابط المنشور بعد نشر التطبيق')">مشاركة</button>
-</div>
-</article>`).join('')||'<div class="notice">ماكو منشورات حالياً. كن أول من يشارك!</div>';
-$('myPosts').textContent=mine.length;
-renderGrid();
+async function signup(){
+let email=document.getElementById("email").value.trim();
+let password=document.getElementById("password").value;
+
+if(password.length<6){
+msg("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
+return;
 }
 
-function renderGrid(){
-$('myGrid').innerHTML=posts.filter(p=>p.uid===current.uid)
-.map(p=>p.image?`<img src="${p.image}">`:'<div>▶</div>').join('');
+try{
+await auth.createUserWithEmailAndPassword(email,password);
+msg("تم إنشاء الحساب");
+}catch(e){
+msg("خطأ: "+e.message);
+}
 }
 
-function searchUsers(){
-let q=($('search')?.value||'').toLowerCase();
-$('users').innerHTML=users.filter(u=>u.uid!==current?.uid&&
-((u.username||'').toLowerCase().includes(q)||(u.name||'').toLowerCase().includes(q)))
-.map(u=>`<div class="posthead panel">
-<div class="avatar">${esc((u.name||'IN')[0])}</div>
-<div><b>${esc(u.name||'مستخدم')}</b><div class="muted">@${esc(u.username||'')}</div></div>
-</div>`).join('')||'<div class="notice">ما لقينا مستخدمين بهذا البحث.</div>';
+async function logout(){
+await auth.signOut();
 }
-
-function esc(s){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-$('media').addEventListener('change',e=>{
-picked=e.target.files[0]||null;
-$('preview').innerHTML='';
-if(!picked)return;
-let url=URL.createObjectURL(picked);
-$('preview').innerHTML=picked.type.startsWith('video')
-?`<video class="postmedia" controls src="${url}"></video>`
-:`<img class="postmedia" src="${url}">`;
-});
 
 async function publish(){
-let text=$('caption').value.trim();
-if(!text&&!picked)return;
-$('postMsg').textContent='جاري تجهيز المنشور…';
+let text=document.getElementById("postText").value.trim();
+
+if(!text){
+msg("اكتب منشورك أولاً");
+return;
+}
+
 try{
-let image='';
-if(picked){
-if(picked.type.startsWith('video'))
-throw Error('رفع الفيديو يحتاج إعداد مساحة تخزين وسياساتها أولاً.');
-if(picked.size>4*1024*1024)
-throw Error('حجم الصورة أكبر من 4 ميغابايت.');
-image=await new Promise((resolve,reject)=>{
-let fr=new FileReader();
-fr.onload=()=>resolve(fr.result);
-fr.onerror=reject;
-fr.readAsDataURL(picked);
+await db.collection("posts").add({
+text:text,
+uid:auth.currentUser.uid,
+email:auth.currentUser.email,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
 });
+
+document.getElementById("postText").value="";
+msg("تم نشر المنشور");
+}catch(e){
+msg("خطأ بالنشر: "+e.message);
 }
-await db.collection('posts').add({
-text,image,video:'',
-name:profile.name||'مستخدم',
-username:profile.username||'',
-photo:profile.photo||'',
-uid:current.uid,
-likedBy:[],
-time:Date.now()
-});
-$('caption').value='';
-$('media').value='';
-$('preview').innerHTML='';
-picked=null;
-$('postMsg').textContent='تم نشر منشورك بنجاح.';
-switchPage('feed');
-}catch(e){$('postMsg').textContent=e.message}
 }
 
-async function likePost(id){
-let ref=db.collection('posts').doc(id);
-let d=await ref.get();
-let a=d.data().likedBy||[];
-let op=a.includes(current.uid)
-?firebase.firestore.FieldValue.arrayRemove
-:firebase.firestore.FieldValue.arrayUnion;
-await ref.update({likedBy:op(current.uid)});
-}
+function loadPosts(){
+db.collection("posts")
+.orderBy("createdAt","desc")
+.limit(50)
+.onSnapshot(snapshot=>{
+let feed=document.getElementById("feed");
+feed.innerHTML="";
 
-async function saveProfile(){
-let username=$('username').value.trim().replace(/^@/,'').toLowerCase();
-if(username.length<3){
-$('settingsMsg').textContent='اسم المستخدم يجب أن يكون 3 أحرف على الأقل.';
-return;
-}
-let dup=await db.collection('users').where('username','==',username).get();
-if(dup.docs.some(d=>d.id!==current.uid)){
-$('settingsMsg').textContent='اسم المستخدم مستخدم بالفعل.';
-return;
-}
-await db.collection('users').doc(current.uid).update({
-name:$('name').value.trim(),
-username,
-bio:$('bio').value.trim()
+snapshot.forEach(doc=>{
+let p=doc.data();
+
+let card=document.createElement("div");
+card.className="card";
+
+let name=document.createElement("strong");
+name.textContent=p.email||"مستخدم";
+
+let text=document.createElement("div");
+text.className="post";
+text.textContent=p.text||"";
+
+card.append(name,text);
+feed.append(card);
 });
-$('settingsMsg').textContent='تم حفظ التغييرات.';
-}
 
-function logout(){auth.signOut()}
+},e=>msg("خطأ تحميل المنشورات: "+e.message));
+}
 </script>
 </body>
 </html>
