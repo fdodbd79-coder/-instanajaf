@@ -4,339 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c10">
-<meta name="description" content="InstaNajaf — شارك لحظاتك وتواصل مع العالم">
 <title>InstaNajaf</title>
+<link rel="manifest" href="./manifest.json">
 <style>
-:root{
-  --bg:#0b0c10;
-  --surface:#12141c;
-  --surface-2:#191c27;
-  --line:rgba(255,255,255,.09);
-  --text:#f5f6fa;
-  --muted:#9aa0b2;
-  --accent:#ff2e4d;
-  --accent-2:#ff6b81;
-  --ok:#2dd4bf;
-  --radius:18px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100vh}
-body{
-  background:
-    radial-gradient(circle at 85% 0%,rgba(255,46,77,.16),transparent 38%),
-    radial-gradient(circle at 12% 18%,rgba(56,189,248,.09),transparent 36%),
-    var(--bg);
-  color:var(--text);
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer;transition:.16s ease}
-button:disabled{opacity:.5;cursor:not-allowed}
-
-/* شاشة الدخول */
-.auth-wrap{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:20px;
-}
-.auth-card{
-  width:min(940px,100%);
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:26px;
-  overflow:hidden;
-  box-shadow:0 24px 60px rgba(0,0,0,.45);
-}
-.auth-side{
-  padding:32px;
-  background:
-    linear-gradient(160deg,rgba(255,46,77,.22),rgba(18,20,28,.95) 55%),
-    var(--surface-2);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  border-left:1px solid var(--line);
-}
-.brand{font-size:30px;font-weight:900;letter-spacing:-.6px;line-height:1}
-.brand span{color:var(--accent)}
-.auth-side h1{font-size:26px;margin:24px 0 10px;line-height:1.35}
-.auth-side p{color:#d2d6e2;line-height:1.85;margin:0;font-size:14px}
-.perks{display:grid;gap:10px;margin-top:22px}
-.perk{
-  padding:11px 14px;
-  border-radius:14px;
-  background:rgba(11,12,16,.55);
-  border:1px solid var(--line);
-  font-size:13px;
-}
-
-.auth-form{padding:32px;display:flex;flex-direction:column;justify-content:center}
-.tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  background:var(--bg);
-  padding:4px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  margin-bottom:18px;
-}
-.tab{
-  border:0;background:none;color:var(--muted);
-  padding:9px;border-radius:10px;font-weight:700;font-size:13px;
-}
-.tab.active{background:var(--surface-2);color:var(--text)}
-
-.field{
-  width:100%;
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:13px;
-  color:var(--text);
-  padding:12px 14px;
-  outline:none;
-  margin-bottom:10px;
-}
-.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,46,77,.14)}
-
-.btn{
-  border:0;border-radius:13px;padding:12px 16px;
-  color:#fff;font-weight:700;
-  background:linear-gradient(135deg,var(--accent),#cf1635);
-}
-.btn:hover{filter:brightness(1.06)}
-.btn.ghost{
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  color:var(--text);
-  font-weight:600;
-}
-.btn.google{
-  background:#fff;
-  color:#111318;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-}
+:root{--bg:#0b0c10;--surface:#12141c;--surface2:#191c27;--line:rgba(255,255,255,.09);--text:#f5f6fa;--muted:#9aa0b2;--accent:#ff2e4d;--accent2:#ff6b81;--ok:#2dd4bf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0,rgba(255,46,77,.16),transparent 38%),var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.hide{display:none!important}.muted{color:var(--muted);font-size:12px}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.brand{font-size:32px;font-weight:900;text-align:center}.brand span{color:var(--accent)}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 22px;line-height:1.8}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);padding:4px;border-radius:13px;border:1px solid var(--line);margin-bottom:16px}
+.tab{border:0;background:none;color:var(--muted);padding:9px;border-radius:10px;font-weight:700}.tab.active{background:var(--surface2);color:var(--text)}
+.field{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:12px 14px;outline:none;margin-bottom:10px}
+.field:focus{border-color:var(--accent)}
+.btn{border:0;border-radius:13px;padding:12px 16px;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--accent),#cf1635)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line);color:var(--text)}
+.btn.google{background:#fff;color:#111;width:100%}
 .btn.small{padding:7px 12px;font-size:12px;border-radius:10px}
-.divider{
-  display:flex;align-items:center;gap:12px;
-  color:var(--muted);font-size:12px;margin:14px 0;
-}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
-
-/* هيكل التطبيق */
-.shell{max-width:760px;margin:auto;padding-bottom:98px}
-.top{
-  position:sticky;top:0;z-index:20;
-  background:rgba(11,12,16,.84);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
-  padding:13px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.top .brand{font-size:24px}
-.tag{font-size:11px;color:var(--muted);margin-top:2px}
-.topactions{display:flex;gap:8px;align-items:center}
-.iconbtn{
-  border:1px solid var(--line);background:var(--surface);color:var(--text);
-  border-radius:12px;padding:8px 12px;font-size:14px;
-}
-.iconbtn:hover{background:var(--surface-2)}
-
-main{padding:16px}
-.hero{
-  padding:20px 22px;border-radius:22px;
-  border:1px solid rgba(255,46,77,.28);
-  background:linear-gradient(135deg,rgba(255,46,77,.16),rgba(18,20,28,.95) 60%);
-  margin-bottom:18px;
-}
-.hero h2{margin:0 0 6px;font-size:20px}
-.hero p{margin:0;color:#d2d6e2;font-size:13.5px;line-height:1.8}
-
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
-.sectionhead h3{margin:0;font-size:16px}
-.muted{color:var(--muted);font-size:12px}
-
-.stories{display:flex;gap:12px;overflow:auto;padding:4px 2px 12px;scrollbar-width:none}
-.stories::-webkit-scrollbar{display:none}
-.story{min-width:72px;text-align:center;font-size:11.5px;color:#e4e7f0;cursor:pointer}
-.ring{
-  width:62px;height:62px;border-radius:50%;padding:2.5px;
-  background:linear-gradient(135deg,#fbbf24,var(--accent),#8b5cf6);
-  margin:0 auto 6px;
-}
-.ring div{
-  height:100%;border-radius:50%;background:var(--surface-2);
-  display:grid;place-items:center;border:3px solid var(--bg);font-size:20px;
-}
-
-.card{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:16px;margin-bottom:14px;
-}
-.posthead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.postuser{display:flex;align-items:center;gap:11px;min-width:0}
-.avatar{
-  width:42px;height:42px;border-radius:50%;flex:0 0 42px;
-  display:grid;place-items:center;overflow:hidden;
-  background:linear-gradient(135deg,#3b1a24,#202433);
-  border:1px solid var(--line);font-weight:800;
-}
-.postname{font-weight:700;font-size:13.5px}
-.postloc{font-size:11px;color:var(--muted);margin-top:2px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:14px 0}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.toast{font-size:12.5px;color:var(--accent2);margin-top:10px;min-height:18px;text-align:center}.toast.ok{color:var(--ok)}
+.shell{max-width:720px;margin:auto;padding-bottom:96px}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,12,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.top .brand{font-size:24px}.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:8px 13px;font-size:15px}
+main{padding:16px}.page{display:none}.page.active{display:block}
+.hero{padding:20px;border-radius:22px;border:1px solid rgba(255,46,77,.3);background:linear-gradient(135deg,rgba(255,46,77,.16),rgba(18,20,28,.95) 60%);margin-bottom:16px}
+.hero h2{margin:0 0 6px;font-size:19px}.hero p{margin:0;color:#d2d6e2;font-size:13px;line-height:1.8}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 10px}.sectionhead h3{margin:0;font-size:16px}
+.stories{display:flex;gap:14px;overflow:auto;padding:4px 2px 12px}.story{min-width:68px;text-align:center;font-size:11px;cursor:pointer}
+.ring{width:60px;height:60px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#fbbf24,var(--accent),#8b5cf6);margin:0 auto 6px}
+.ring div{height:100%;border-radius:50%;background:var(--surface2);display:grid;place-items:center;border:3px solid var(--bg);font-size:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.posthead{display:flex;justify-content:space-between;align-items:center}.postuser{display:flex;gap:11px;align-items:center}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3b1a24,#202433);border:1px solid var(--line);font-weight:800;overflow:hidden;flex:0 0 42px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.postname{font-weight:700;font-size:13.5px}.posttime{font-size:11px;color:var(--muted)}
 .postbody{line-height:1.85;font-size:14px;margin:12px 2px;white-space:pre-wrap;word-break:break-word}
-.postmedia{
-  width:100%;max-height:520px;object-fit:cover;
-  border-radius:14px;border:1px solid var(--line);background:#07080b;
-}
+.postmedia{width:100%;max-height:520px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .postactions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.postactions button{
-  background:var(--surface-2);border:1px solid var(--line);color:var(--text);
-  border-radius:11px;padding:7px 12px;font-size:13px;
-}
-.postactions button.liked{
-  color:var(--accent-2);border-color:rgba(255,46,77,.45);background:rgba(255,46,77,.12);
-}
-.postactions button.danger:hover{
-  border-color:rgba(255,46,77,.55);color:var(--accent-2);
-}
-
+.postactions button{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:7px 12px;font-size:13px}
+.postactions button.liked{color:var(--accent2);border-color:rgba(255,46,77,.5);background:rgba(255,46,77,.12)}
 .comments{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.comment-item{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding:8px 11px;border-radius:11px;background:var(--bg);margin-bottom:7px;font-size:13px;
-}
-.comment-del{background:none;border:0;color:var(--muted);font-size:12px;padding:2px 6px}
-.comment-del:hover{color:var(--accent-2)}
-.comment-form{display:flex;gap:8px;margin-top:8px}
-.comment-form input{margin:0;flex:1}
-
+.comment-item{display:flex;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:11px;background:var(--bg);margin-bottom:7px;font-size:13px}
+.comment-del{background:none;border:0;color:var(--muted)}.comment-form{display:flex;gap:8px;margin-top:8px}.comment-form input{margin:0;flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tile{
-  aspect-ratio:1;border-radius:12px;overflow:hidden;
-  background:var(--surface-2);border:1px solid var(--line);
-  display:grid;place-items:center;
-}
+.tile{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:22px}
 .tile img{width:100%;height:100%;object-fit:cover}
-
-.profiletop{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:6px 2px}
-.stats{display:flex;gap:22px;text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
-.stats b{display:block;color:var(--text);font-size:17px}
-
-.page{display:none}
-.page.active{display:block}
-.notice{padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
-.toast{font-size:12.5px;color:var(--accent-2);margin-top:8px;min-height:18px}
-.toast.ok{color:var(--ok)}
-.hide{display:none!important}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
-.bottom{
-  position:fixed;bottom:0;left:0;right:0;z-index:25;
-  background:rgba(11,12,16,.92);backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);display:flex;justify-content:center;
-  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
-}
-.nav{width:min(760px,100%);display:flex;justify-content:space-around}
+.profiletop{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.profiletop .avatar{width:72px;height:72px;flex-basis:72px;font-size:24px}
+.stats{display:flex;gap:22px;text-align:center;font-size:12px;color:var(--muted);margin-top:8px}.stats b{display:block;color:var(--text);font-size:17px}
+.userrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.notice{padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(11,12,16,.94);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav{width:min(720px,100%);display:flex;justify-content:space-around}
 .nav button{background:none;border:0;color:var(--muted);font-size:20px;padding:8px 16px;border-radius:12px}
 .nav button.active{color:var(--text);background:rgba(255,46,77,.16)}
-
-@media(max-width:760px){
-  .auth-card{grid-template-columns:1fr}
-  .auth-side{border-left:0;border-bottom:1px solid var(--line);padding:24px}
-  .auth-form{padding:24px}
-}
+#preview img{width:100%;border-radius:14px;margin-bottom:10px}
 </style>
 </head>
 <body>
 
 <div id="authScreen" class="auth-wrap">
   <div class="auth-card">
-    <div class="auth-side">
-      <div>
-        <div class="brand">Insta<span>Najaf</span></div>
-        <h1>مجتمع بصري سريع من النجف إلى العالم</h1>
-        <p>واجهة أنظف، تسجيل دخول مرن، حفظ تلقائي للمسودات والوضع التجريبي، وحذف كامل للمنشورات والتعليقات.</p>
-        <div class="perks">
-          <div class="perk">✦ دخول بحساب Google أو البريد وكلمة المرور</div>
-          <div class="perk">✦ حفظ تلقائي للمسودة والبيانات المحلية (Base64)</div>
-          <div class="perk">✦ حذف المنشورات والتعليقات وتنظيف Storage</div>
-        </div>
-      </div>
-      <div class="muted">Firebase Auth + Firestore + Storage</div>
+    <div class="brand">Insta<span>Najaf</span></div>
+    <div class="auth-sub">من النجف إلى العالم، شارك لحظاتك وتواصل ويا أهلك وأصدقائك</div>
+    <div class="tabs">
+      <button id="tabLogin" class="tab active" onclick="setAuthMode('login')">تسجيل الدخول</button>
+      <button id="tabSignup" class="tab" onclick="setAuthMode('signup')">إنشاء حساب</button>
     </div>
-
-    <div class="auth-form">
-      <div class="tabs">
-        <button id="tabLogin" class="tab active" onclick="setAuthMode('login')">تسجيل الدخول</button>
-        <button id="tabSignup" class="tab" onclick="setAuthMode('signup')">إنشاء حساب</button>
-      </div>
-
-      <button class="btn google" onclick="loginGoogle()">
-        <span>G</span>
-        <span>المتابعة باستخدام Google</span>
-      </button>
-
-      <div class="divider">أو بالبريد الإلكتروني</div>
-
-      <input id="authName" class="field hide" type="text" placeholder="الاسم الكامل">
-      <input id="authEmail" class="field" type="email" placeholder="البريد الإلكتروني">
-      <input id="authPass" class="field" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)">
-
-      <button id="authSubmitBtn" class="btn" style="width:100%" onclick="submitEmailAuth()">دخول</button>
-      <button class="btn ghost" style="width:100%;margin-top:8px" onclick="enterDemoMode()">دخول تجريبي سريع (محفوظ محلياً)</button>
-      <div id="authMsg" class="toast"></div>
-    </div>
+    <button class="btn google" onclick="loginGoogle()">المتابعة باستخدام Google</button>
+    <div class="divider">أو بالبريد الإلكتروني</div>
+    <input id="authName" class="field hide" placeholder="الاسم الكامل">
+    <input id="authEmail" class="field" type="email" placeholder="البريد الإلكتروني">
+    <input id="authPass" class="field" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)">
+    <button id="authBtn" class="btn" style="width:100%" onclick="submitAuth()">دخول</button>
+    <div id="authMsg" class="toast"></div>
   </div>
 </div>
 
 <div id="app" class="shell hide">
   <header class="top">
-    <div>
-      <div class="brand">Insta<span>Najaf</span></div>
-      <div class="tag" id="modeTag">متصل بـ Firebase</div>
-    </div>
-    <div class="topactions">
-      <button class="iconbtn" onclick="switchPage('create')" title="منشور جديد">＋</button>
-      <button class="iconbtn" onclick="switchPage('alerts')" title="الإشعارات">♡</button>
+    <div class="brand">Insta<span>Najaf</span></div>
+    <div class="row">
+      <button class="iconbtn" onclick="switchPage('create')">＋</button>
+      <button class="iconbtn" onclick="switchPage('alerts')">♡</button>
     </div>
   </header>
-
   <main>
     <section id="feed" class="page active">
-      <div class="hero">
-        <h2>أهلاً بك في InstaNajaf</h2>
-        <p>شارك صورك ويومياتك، وتفاعل مع منشورات المجتمع مع حفظ تلقائي للمسودات.</p>
-      </div>
-      <div class="sectionhead"><h3>القصص</h3><span class="muted">سريعة</span></div>
+      <div class="hero"><h2 id="hello">أهلاً بك</h2><p>آخر منشورات المجتمع، تنحفظ بجهازك وتفتح حتى بدون نت.</p></div>
       <div class="stories">
         <div class="story" onclick="switchPage('create')"><div class="ring"><div>＋</div></div>قصتك</div>
         <div class="story"><div class="ring"><div>🏛️</div></div>الكوفة</div>
         <div class="story"><div class="ring"><div>📚</div></div>النجف</div>
         <div class="story"><div class="ring"><div>☕</div></div>السهلة</div>
       </div>
-      <div class="sectionhead"><h3>آخر المنشورات</h3><span id="feedCount" class="muted">0 منشور</span></div>
-      <div id="posts"><div class="notice">جاري تحميل المنشورات…</div></div>
+      <div class="sectionhead"><h3>آخر المنشورات</h3><span id="feedCount" class="muted"></span></div>
+      <div id="posts"><div class="notice">جاري التحميل…</div></div>
     </section>
 
     <section id="discover" class="page">
       <div class="sectionhead"><h3>اكتشف المجتمع</h3></div>
-      <input id="search" class="field" placeholder="ابحث عن اسم أو اسم مستخدم..." oninput="renderUsers()">
+      <input id="search" class="field" placeholder="ابحث عن اسم..." oninput="renderUsers()">
       <div id="users"></div>
       <div class="sectionhead"><h3>استكشف الصور</h3></div>
       <div id="explore" class="grid"></div>
     </section>
 
     <section id="create" class="page">
-      <div class="sectionhead"><h3>إنشاء منشور جديد</h3></div>
+      <div class="sectionhead"><h3>منشور جديد</h3></div>
       <div class="card">
-        <textarea id="caption" class="field" rows="4" maxlength="1000" placeholder="شنو تحب تشارك اليوم؟" oninput="saveLocalState()"></textarea>
+        <textarea id="caption" class="field" rows="4" maxlength="1000" placeholder="شنو تحب تشارك اليوم؟"></textarea>
         <input id="media" class="field" type="file" accept="image/*" onchange="previewImage()">
         <div id="preview"></div>
         <div class="row">
-          <button id="publishBtn" class="btn" onclick="publish()">نشر المنشور</button>
+          <button id="publishBtn" class="btn" onclick="publish()">نشر</button>
           <button class="btn ghost" onclick="clearComposer()">مسح</button>
         </div>
         <div id="postMsg" class="toast"></div>
@@ -345,40 +128,35 @@ main{padding:16px}
 
     <section id="inbox" class="page">
       <div class="sectionhead"><h3>الرسائل</h3></div>
-      <div class="card notice">قسم الرسائل جاهز للربط مع مجموعة <code>chats</code> في Firestore.</div>
+      <div class="card notice">قسم الرسائل جاي بالطريق، راح نربطه بعد ما يشتغل الأساسي.</div>
     </section>
 
     <section id="profile" class="page">
-      <div class="sectionhead">
-        <h3>ملفي الشخصي</h3>
-        <button class="btn ghost small" onclick="switchPage('settings')">الإعدادات</button>
-      </div>
+      <div class="sectionhead"><h3>ملفي</h3><button class="btn ghost small" onclick="switchPage('settings')">الإعدادات</button></div>
       <div class="card">
         <div class="profiletop">
-          <div class="avatar" id="myAvatar">IN</div>
+          <div class="avatar" id="myAvatar">؟</div>
           <div>
-            <b id="myName">مستخدم InstaNajaf</b>
-            <div class="muted" id="myHandle">@najaf_user</div>
+            <b id="myName"></b><div class="muted" id="myHandle"></div>
             <div class="stats">
               <span><b id="myPosts">0</b>منشور</span>
-              <span><b id="myFollowers">0</b>متابع</span>
-              <span><b id="myFollowing">0</b>يتابع</span>
+              <span><b id="myFollowing">0</b>أتابع</span>
             </div>
           </div>
         </div>
-        <p id="myBio" class="muted" style="line-height:1.8;margin:12px 2px 0"></p>
+        <p id="myBio" class="muted" style="line-height:1.8"></p>
       </div>
       <div id="myGrid" class="grid"></div>
     </section>
 
     <section id="settings" class="page">
-      <div class="sectionhead"><h3>إعدادات الحساب</h3></div>
+      <div class="sectionhead"><h3>الإعدادات</h3></div>
       <div class="card">
         <input id="nameInput" class="field" maxlength="60" placeholder="الاسم">
         <input id="usernameInput" class="field" maxlength="30" placeholder="اسم المستخدم">
         <textarea id="bioInput" class="field" rows="3" maxlength="200" placeholder="نبذة قصيرة"></textarea>
         <div class="row">
-          <button class="btn" onclick="saveProfile()">حفظ التغييرات</button>
+          <button class="btn" onclick="saveProfile()">حفظ</button>
           <button class="btn ghost" onclick="logout()">تسجيل الخروج</button>
         </div>
         <div id="settingsMsg" class="toast"></div>
@@ -387,28 +165,23 @@ main{padding:16px}
 
     <section id="alerts" class="page">
       <div class="sectionhead"><h3>الإشعارات</h3></div>
-      <div class="card notice">لا توجد إشعارات جديدة حالياً.</div>
+      <div class="card notice">لا توجد إشعارات جديدة.</div>
     </section>
   </main>
-
-  <nav class="bottom">
-    <div class="nav">
-      <button class="active" onclick="switchPage('feed',this)" title="الرئيسية">⌂</button>
-      <button onclick="switchPage('discover',this)" title="استكشاف">⌕</button>
-      <button onclick="switchPage('create',this)" title="نشر">⊕</button>
-      <button onclick="switchPage('inbox',this)" title="الرسائل">➤</button>
-      <button onclick="switchPage('profile',this)" title="حسابي">◉</button>
-    </div>
-  </nav>
+  <nav class="bottom"><div class="nav">
+    <button class="active" onclick="switchPage('feed',this)">⌂</button>
+    <button onclick="switchPage('discover',this)">⌕</button>
+    <button onclick="switchPage('create',this)">⊕</button>
+    <button onclick="switchPage('inbox',this)">➤</button>
+    <button onclick="switchPage('profile',this)">◉</button>
+  </div></nav>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
-
 <script>
-const STORAGE_KEY = "instanajaf_state_v2";
+// بدّل هاي الأسطر الستة بإعدادات مشروعك من كودك القديم
 const firebaseConfig = {
   apiKey: "ضع_API_KEY_هنا",
   authDomain: "ضع_AUTH_DOMAIN_هنا",
@@ -418,47 +191,219 @@ const firebaseConfig = {
   appId: "ضع_APP_ID_هنا"
 };
 
-const isConfigured = !firebaseConfig.apiKey.startsWith("ضع_");
-let auth = null, db = null, storage = null;
-let authMode = "login";
-let demoUser = null;
-let currentUser = null;
-let postsCache = [];
-let usersCache = [];
-let previewDataUrl = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let authMode = "login", me = null, myProfile = {}, posts = [], users = [], imageData = "", unsub = [];
 
-if (isConfigured) {
+if (!firebaseConfig.apiKey.startsWith("ضع_")) {
   firebase.initializeApp(firebaseConfig);
-  auth = firebase.auth();
-  db = firebase.firestore();
-  storage = firebase.storage();
+} else {
+  $("authMsg").textContent = "تنبيه: بعدك ما حاط إعدادات Firebase الحقيقية بالكود";
 }
+const auth = firebase.apps.length ? firebase.auth() : null;
+const db = firebase.apps.length ? firebase.firestore() : null;
+if (db) db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
 
-function saveLocalState() {
-  try {
-    const state = {
-      demoUser,
-      currentUser,
-      postsCache,
-      usersCache,
-      draftCaption: document.getElementById("caption")?.value || ""
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+function setAuthMode(m){
+  authMode = m;
+  $("tabLogin").classList.toggle("active", m==="login");
+  $("tabSignup").classList.toggle("active", m==="signup");
+  $("authName").classList.toggle("hide", m==="login");
+  $("authBtn").textContent = m==="login" ? "دخول" : "إنشاء الحساب";
 }
-
-function loadLocalState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch (e) {
-    return null;
-  }
+function authError(e){
+  const map = {
+    "auth/invalid-credential":"البريد أو كلمة السر غلط",
+    "auth/wrong-password":"كلمة السر غلط",
+    "auth/user-not-found":"هذا البريد ما مسجل، سوّي حساب جديد",
+    "auth/email-already-in-use":"هذا البريد مسجل قبل، سجّل دخول",
+    "auth/weak-password":"كلمة السر قصيرة، 6 أحرف فأكثر",
+    "auth/invalid-email":"صيغة البريد غلط",
+    "auth/network-request-failed":"ماكو نت، حاول مرة ثانية"
+  };
+  $("authMsg").textContent = map[e.code] || ("صار خطأ: " + e.message);
 }
+async function submitAuth(){
+  if(!auth) return;
+  const email = $("authEmail").value.trim(), pass = $("authPass").value;
+  $("authMsg").textContent = "جاري الدخول…";
+  try{
+    if(authMode==="signup"){
+      const name = $("authName").value.trim();
+      const r = await auth.createUserWithEmailAndPassword(email, pass);
+      if(name) await r.user.updateProfile({displayName:name});
+    } else {
+      await auth.signInWithEmailAndPassword(email, pass);
+    }
+  }catch(e){ authError(e); }
+}
+async function loginGoogle(){
+  if(!auth) return;
+  try{ await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
+  catch(e){ authError(e); }
+}
+function logout(){ if(auth) auth.signOut(); }
 
-function setAuthMode(mode) {
-  authMode = mode;
-  document.getElementById("tabLogin").classList.toggle("active", mode === "login");
-  document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
-  document.getElementById("authName").classList.toggle("hide", mode === "login");
-  document.getElementById("authSubmitBtn
+if(auth) auth.onAuthStateChanged(async user => {
+  me = user;
+  $("authScreen").classList.toggle("hide", !!user);
+  $("app").classList.toggle("hide", !user);
+  unsub.forEach(u=>u()); unsub = [];
+  if(!user) return;
+  const name = user.displayName || user.email.split("@")[0];
+  await db.collection("users").doc(user.uid).set({
+    name, email:user.email, photo:user.photoURL||"",
+    username: user.email.split("@")[0]
+  }, {merge:true});
+  unsub.push(db.collection("users").doc(user.uid).onSnapshot(d=>{
+    myProfile = d.data()||{}; renderProfile();
+  }));
+  unsub.push(db.collection("posts").orderBy("createdAt","desc").limit(50)
+    .onSnapshot(s=>{
+      posts = s.docs.map(d=>({id:d.id, ...d.data()}));
+      renderPosts(); renderProfile();
+    }, e=>{ $("posts").innerHTML = '<div class="notice">ما كدرنا نحمّل المنشورات: '+esc(e.message)+'</div>'; }));
+  unsub.push(db.collection("users").limit(100).onSnapshot(s=>{
+    users = s.docs.map(d=>({id:d.id, ...d.data()})); renderUsers();
+  }));
+});
+
+function switchPage(id, btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id===id));
+  if(btn){ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); }
+  window.scrollTo(0,0);
+}
+function timeText(t){
+  if(!t) return "هسه";
+  const d = t.toDate ? t.toDate() : new Date(t);
+  return d.toLocaleDateString("ar-IQ") + " " + d.toLocaleTimeString("ar-IQ",{hour:"numeric",minute:"2-digit"});
+}
+function avatarHTML(name, photo){
+  return photo ? '<div class="avatar"><img src="'+esc(photo)+'"></div>'
+               : '<div class="avatar">'+esc((name||"؟").trim()[0]||"؟")+'</div>';
+}
+function renderPosts(){
+  $("feedCount").textContent = posts.length + " منشور";
+  $("posts").innerHTML = posts.length ? posts.map(p=>{
+    const likes = p.likes||[], comments = p.comments||[];
+    const liked = me && likes.includes(me.uid);
+    return '<div class="card">'
+      + '<div class="posthead"><div class="postuser">'+avatarHTML(p.authorName,p.authorPhoto)
+      + '<div><div class="postname">'+esc(p.authorName)+'</div><div class="posttime">'+timeText(p.createdAt)+'</div></div></div>'
+      + (me && p.uid===me.uid ? '<button class="comment-del" onclick="deletePost(\''+p.id+'\')">حذف</button>' : '')
+      + '</div>'
+      + (p.caption ? '<div class="postbody">'+esc(p.caption)+'</div>' : '')
+      + (p.image ? '<img class="postmedia" src="'+p.image+'" loading="lazy">' : '')
+      + '<div class="postactions">'
+      + '<button class="'+(liked?"liked":"")+'" onclick="toggleLike(\''+p.id+'\')">'+(liked?"❤️":"🤍")+" "+likes.length+'</button>'
+      + '<button>💬 '+comments.length+'</button></div>'
+      + '<div class="comments">'
+      + comments.map((c,i)=>'<div class="comment-item"><span><b>'+esc(c.name)+'</b> '+esc(c.text)+'</span>'
+          + (me && c.uid===me.uid ? '<button class="comment-del" onclick="deleteComment(\''+p.id+'\','+i+')">✕</button>' : '')
+          + '</div>').join("")
+      + '<div class="comment-form"><input id="c-'+p.id+'" class="field" placeholder="اكتب تعليق...">'
+      + '<button class="btn small" onclick="addComment(\''+p.id+'\')">إرسال</button></div>'
+      + '</div></div>';
+  }).join("") : '<div class="notice">بعد ماكو منشورات، كن أول واحد ينشر</div>';
+  $("explore").innerHTML = posts.filter(p=>p.image).map(p=>'<div class="tile"><img src="'+p.image+'" loading="lazy"></div>').join("")
+    || '<div class="notice">ماكو صور بعد</div>';
+}
+async function toggleLike(id){
+  const p = posts.find(x=>x.id===id); if(!p||!me) return;
+  const likes = p.likes||[];
+  await db.collection("posts").doc(id).update({
+    likes: likes.includes(me.uid) ? likes.filter(u=>u!==me.uid) : [...likes, me.uid]
+  });
+}
+async function addComment(id){
+  const input = $("c-"+id), text = input.value.trim(); if(!text||!me) return;
+  const p = posts.find(x=>x.id===id);
+  await db.collection("posts").doc(id).update({
+    comments: [...(p.comments||[]), {uid:me.uid, name:myProfile.name||me.displayName||"مستخدم", text, at:Date.now()}]
+  });
+}
+async function deleteComment(id, i){
+  const p = posts.find(x=>x.id===id);
+  await db.collection("posts").doc(id).update({comments:(p.comments||[]).filter((_,j)=>j!==i)});
+}
+async function deletePost(id){
+  if(confirm("تحذف هذا المنشور؟")) await db.collection("posts").doc(id).delete();
+}
+function previewImage(){
+  const file = $("media").files[0]; if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const scale = Math.min(1, 1080/Math.max(img.width,img.height));
+    const c = document.createElement("canvas");
+    c.width = img.width*scale; c.height = img.height*scale;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    imageData = c.toDataURL("image/jpeg", .72);
+    $("preview").innerHTML = '<img src="'+imageData+'">';
+  };
+  img.src = URL.createObjectURL(file);
+}
+async function publish(){
+  const caption = $("caption").value.trim();
+  if(!caption && !imageData){ $("postMsg").textContent = "اكتب شي أو اختر صورة أول"; return; }
+  $("publishBtn").disabled = true;
+  try{
+    await db.collection("posts").add({
+      uid: me.uid,
+      authorName: myProfile.name || me.displayName || "مستخدم",
+      authorPhoto: myProfile.photo || me.photoURL || "",
+      caption, image: imageData, likes: [], comments: [],
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    clearComposer(); switchPage("feed");
+  }catch(e){ $("postMsg").textContent = "ما اننشر: " + e.message; }
+  $("publishBtn").disabled = false;
+}
+function clearComposer(){
+  $("caption").value=""; $("media").value=""; $("preview").innerHTML=""; imageData=""; $("postMsg").textContent="";
+}
+function renderUsers(){
+  const q = ($("search").value||"").trim().toLowerCase();
+  const list = users.filter(u=>u.id!==me?.uid && (!q || (u.name||"").toLowerCase().includes(q) || (u.username||"").toLowerCase().includes(q)));
+  $("users").innerHTML = list.length ? list.map(u=>{
+    const following = (myProfile.following||[]).includes(u.id);
+    return '<div class="card userrow"><div class="postuser">'+avatarHTML(u.name,u.photo)
+      + '<div><div class="postname">'+esc(u.name)+'</div><div class="muted">@'+esc(u.username||"")+'</div></div></div>'
+      + '<button class="btn small '+(following?"ghost":"")+'" onclick="toggleFollow(\''+u.id+'\')">'+(following?"أتابع":"متابعة")+'</button></div>';
+  }).join("") : '<div class="notice">ماكو مستخدمين</div>';
+}
+async function toggleFollow(id){
+  const f = myProfile.following||[];
+  await db.collection("users").doc(me.uid).update({
+    following: f.includes(id) ? f.filter(x=>x!==id) : [...f,id]
+  });
+}
+function renderProfile(){
+  if(!me) return;
+  const name = myProfile.name || me.displayName || "مستخدم";
+  $("hello").textContent = "أهلاً " + name;
+  $("myName").textContent = name;
+  $("myHandle").textContent = "@" + (myProfile.username || me.email.split("@")[0]);
+  $("myBio").textContent = myProfile.bio || "";
+  $("myAvatar").innerHTML = myProfile.photo ? '<img src="'+esc(myProfile.photo)+'">' : esc(name[0]||"؟");
+  const mine = posts.filter(p=>p.uid===me.uid);
+  $("myPosts").textContent = mine.length;
+  $("myFollowing").textContent = (myProfile.following||[]).length;
+  $("myGrid").innerHTML = mine.map(p=>'<div class="tile">'+(p.image?'<img src="'+p.image+'">':"📝")+'</div>').join("")
+    || '<div class="notice">بعد ما ناشر شي</div>';
+  $("nameInput").value = name;
+  $("usernameInput").value = myProfile.username || "";
+  $("bioInput").value = myProfile.bio || "";
+}
+async function saveProfile(){
+  await db.collection("users").doc(me.uid).set({
+    name: $("nameInput").value.trim(),
+    username: $("usernameInput").value.trim().replace(/\s+/g,"_"),
+    bio: $("bioInput").value.trim()
+  }, {merge:true});
+  $("settingsMsg").textContent = "انحفظت التغييرات";
+  $("settingsMsg").classList.add("ok");
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
