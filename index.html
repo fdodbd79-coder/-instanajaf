@@ -3,275 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090c">
+<meta name="theme-color" content="#0b0c10">
 <meta name="description" content="InstaNajaf — شارك لحظاتك وتواصل مع العالم">
 <title>InstaNajaf</title>
 <style>
 :root{
-  --bg:#09090c;
-  --panel:#131319;
-  --panel2:#1b1b24;
-  --red:#ff2947;
-  --red2:#ff5b73;
-  --muted:#9a9aa8;
-  --line:#282834;
-  --white:#f7f7fb;
-  --ok:#34d399;
+  --bg:#0b0c10;
+  --surface:#12141c;
+  --surface-2:#191c27;
+  --line:rgba(255,255,255,.09);
+  --text:#f5f6fa;
+  --muted:#9aa0b2;
+  --accent:#ff2e4d;
+  --accent-2:#ff6b81;
+  --ok:#2dd4bf;
+  --radius:18px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100vh}
 body{
   background:
-    radial-gradient(ellipse at 85% -10%,rgba(255,41,71,.22) 0,transparent 42%),
-    radial-gradient(ellipse at 10% 15%,rgba(124,58,237,.12) 0,transparent 38%),
+    radial-gradient(circle at 85% 0%,rgba(255,46,77,.16),transparent 38%),
+    radial-gradient(circle at 12% 18%,rgba(56,189,248,.09),transparent 36%),
     var(--bg);
-  color:var(--white);
+  color:var(--text);
   font-family:"Segoe UI",Tahoma,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 button,input,textarea{font:inherit}
-button{cursor:pointer;transition:.18s ease}
-button:disabled{opacity:.55;cursor:not-allowed}
+button{cursor:pointer;transition:.16s ease}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-.shell{max-width:740px;margin:auto;padding-bottom:96px}
+/* شاشة الدخول */
+.auth-wrap{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+.auth-card{
+  width:min(940px,100%);
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.auth-side{
+  padding:32px;
+  background:
+    linear-gradient(160deg,rgba(255,46,77,.22),rgba(18,20,28,.95) 55%),
+    var(--surface-2);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border-left:1px solid var(--line);
+}
+.brand{font-size:30px;font-weight:900;letter-spacing:-.6px;line-height:1}
+.brand span{color:var(--accent)}
+.auth-side h1{font-size:26px;margin:24px 0 10px;line-height:1.35}
+.auth-side p{color:#d2d6e2;line-height:1.85;margin:0;font-size:14px}
+.perks{display:grid;gap:10px;margin-top:22px}
+.perk{
+  padding:11px 14px;
+  border-radius:14px;
+  background:rgba(11,12,16,.55);
+  border:1px solid var(--line);
+  font-size:13px;
+}
+
+.auth-form{padding:32px;display:flex;flex-direction:column;justify-content:center}
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--bg);
+  padding:4px;
+  border-radius:13px;
+  border:1px solid var(--line);
+  margin-bottom:18px;
+}
+.tab{
+  border:0;background:none;color:var(--muted);
+  padding:9px;border-radius:10px;font-weight:700;font-size:13px;
+}
+.tab.active{background:var(--surface-2);color:var(--text)}
+
+.field{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:13px;
+  color:var(--text);
+  padding:12px 14px;
+  outline:none;
+  margin-bottom:10px;
+}
+.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,46,77,.14)}
+
+.btn{
+  border:0;border-radius:13px;padding:12px 16px;
+  color:#fff;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),#cf1635);
+}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  color:var(--text);
+  font-weight:600;
+}
+.btn.google{
+  background:#fff;
+  color:#111318;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn.small{padding:7px 12px;font-size:12px;border-radius:10px}
+.divider{
+  display:flex;align-items:center;gap:12px;
+  color:var(--muted);font-size:12px;margin:14px 0;
+}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* هيكل التطبيق */
+.shell{max-width:760px;margin:auto;padding-bottom:98px}
 .top{
   position:sticky;top:0;z-index:20;
-  background:rgba(9,9,12,.82);
-  backdrop-filter:blur(18px);
+  background:rgba(11,12,16,.84);
+  backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
-  padding:14px 18px;
+  padding:13px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.brand{font-size:25px;font-weight:900;letter-spacing:-.8px;line-height:1}
-.brand span{color:var(--red)}
-.tag{font-size:11px;color:var(--muted);margin-top:4px}
+.top .brand{font-size:24px}
+.tag{font-size:11px;color:var(--muted);margin-top:2px}
 .topactions{display:flex;gap:8px;align-items:center}
-.topicon{
-  border:1px solid var(--line);background:var(--panel);color:var(--white);
-  border-radius:13px;padding:9px 12px;font-size:14px;
+.iconbtn{
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:12px;padding:8px 12px;font-size:14px;
 }
-.topicon:hover,.btn.secondary:hover{border-color:#444458;background:var(--panel2)}
+.iconbtn:hover{background:var(--surface-2)}
 
 main{padding:16px}
 .hero{
-  position:relative;overflow:hidden;
-  padding:20px;border:1px solid rgba(255,41,71,.32);border-radius:22px;
-  background:linear-gradient(135deg,rgba(255,41,71,.18),rgba(20,20,25,.92) 55%,rgba(27,27,36,.96));
+  padding:20px 22px;border-radius:22px;
+  border:1px solid rgba(255,46,77,.28);
+  background:linear-gradient(135deg,rgba(255,46,77,.16),rgba(18,20,28,.95) 60%);
   margin-bottom:18px;
 }
-.hero h1{font-size:22px;margin:0 0 8px}
-.hero p{color:#d5cbd1;font-size:13.5px;line-height:1.85;margin:0}
+.hero h2{margin:0 0 6px;font-size:20px}
+.hero p{margin:0;color:#d2d6e2;font-size:13.5px;line-height:1.8}
 
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
-.sectionhead h2{font-size:17px;margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}
+.sectionhead h3{margin:0;font-size:16px}
 .muted{color:var(--muted);font-size:12px}
 
-.stories{display:flex;gap:13px;overflow:auto;padding:4px 2px 12px;scrollbar-width:none}
+.stories{display:flex;gap:12px;overflow:auto;padding:4px 2px 12px;scrollbar-width:none}
 .stories::-webkit-scrollbar{display:none}
-.story{min-width:70px;text-align:center;font-size:11px;color:#e3e3ec}
+.story{min-width:72px;text-align:center;font-size:11.5px;color:#e4e7f0;cursor:pointer}
 .ring{
-  width:64px;height:64px;border-radius:50%;padding:3px;
-  background:linear-gradient(135deg,#ffb13b,#ff2947,#9b4dff);
+  width:62px;height:62px;border-radius:50%;padding:2.5px;
+  background:linear-gradient(135deg,#fbbf24,var(--accent),#8b5cf6);
   margin:0 auto 6px;
 }
 .ring div{
-  height:100%;border-radius:50%;background:var(--panel2);
-  display:grid;place-items:center;border:3px solid var(--bg);font-size:22px;
+  height:100%;border-radius:50%;background:var(--surface-2);
+  display:grid;place-items:center;border:3px solid var(--bg);font-size:20px;
 }
 
-.composer,.post,.panel{
-  background:rgba(19,19,25,.92);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:15px;
-  margin-bottom:14px;
-  box-shadow:0 10px 30px rgba(0,0,0,.22);
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;margin-bottom:14px;
 }
-.composer textarea,.field{
-  width:100%;background:#0c0c11;border:1px solid var(--line);
-  border-radius:14px;color:var(--white);padding:12px 14px;outline:none;resize:vertical;
-}
-.composer textarea:focus,.field:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,41,71,.14)}
-.field{margin:8px 0}
-
-.btn{
-  border:0;border-radius:13px;padding:11px 16px;color:#fff;
-  background:linear-gradient(135deg,var(--red),#d81836);font-weight:700;
-}
-.btn:hover{filter:brightness(1.07)}
-.btn.secondary{background:var(--panel2);border:1px solid var(--line);font-weight:600}
-.btn.small{padding:7px 12px;font-size:12px;border-radius:10px}
-.btnrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-
 .posthead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .postuser{display:flex;align-items:center;gap:11px;min-width:0}
 .avatar{
-  width:44px;height:44px;border-radius:50%;flex:0 0 44px;
-  display:grid;place-items:center;
-  background:linear-gradient(145deg,#5a1d2d,#232330);
-  font-weight:800;overflow:hidden;border:1px solid rgba(255,255,255,.08);
+  width:42px;height:42px;border-radius:50%;flex:0 0 42px;
+  display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(135deg,#3b1a24,#202433);
+  border:1px solid var(--line);font-weight:800;
 }
-.avatar img{width:100%;height:100%;object-fit:cover}
-.postname{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.postloc{font-size:11px;color:var(--muted);margin-top:3px}
+.postname{font-weight:700;font-size:13.5px}
+.postloc{font-size:11px;color:var(--muted);margin-top:2px}
 .postbody{line-height:1.85;font-size:14px;margin:12px 2px;white-space:pre-wrap;word-break:break-word}
 .postmedia{
-  width:100%;max-height:540px;object-fit:cover;
-  border-radius:15px;background:#060609;border:1px solid rgba(255,255,255,.06);
+  width:100%;max-height:520px;object-fit:cover;
+  border-radius:14px;border:1px solid var(--line);background:#07080b;
 }
 .postactions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .postactions button{
-  background:var(--panel2);border:1px solid var(--line);color:var(--white);
-  border-radius:12px;padding:8px 13px;font-size:13px;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+  border-radius:11px;padding:7px 12px;font-size:13px;
 }
-.postactions button.liked{color:var(--red2);border-color:rgba(255,41,71,.5);background:rgba(255,41,71,.12)}
+.postactions button.liked{
+  color:var(--accent-2);border-color:rgba(255,46,77,.45);background:rgba(255,46,77,.12);
+}
+.postactions button.danger:hover{
+  border-color:rgba(255,46,77,.55);color:var(--accent-2);
+}
 
 .comments{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.comment-item{padding:8px 10px;border-radius:11px;background:#0e0e14;margin-bottom:7px;font-size:13px}
-.comment-item b{color:#ffd5dc;margin-left:6px}
+.comment-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 11px;border-radius:11px;background:var(--bg);margin-bottom:7px;font-size:13px;
+}
+.comment-del{background:none;border:0;color:var(--muted);font-size:12px;padding:2px 6px}
+.comment-del:hover{color:var(--accent-2)}
 .comment-form{display:flex;gap:8px;margin-top:8px}
-.comment-form input{flex:1;margin:0}
+.comment-form input{margin:0;flex:1}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{
+  aspect-ratio:1;border-radius:12px;overflow:hidden;
+  background:var(--surface-2);border:1px solid var(--line);
+  display:grid;place-items:center;
+}
+.tile img{width:100%;height:100%;object-fit:cover}
+
+.profiletop{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:6px 2px}
+.stats{display:flex;gap:22px;text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
+.stats b{display:block;color:var(--text);font-size:17px}
+
+.page{display:none}
+.page.active{display:block}
+.notice{padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+.toast{font-size:12.5px;color:var(--accent-2);margin-top:8px;min-height:18px}
+.toast.ok{color:var(--ok)}
+.hide{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 .bottom{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
-  background:rgba(10,10,15,.92);backdrop-filter:blur(16px);
-  border-top:1px solid var(--line);
-  display:flex;justify-content:center;
-  padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));
+  background:rgba(11,12,16,.92);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:flex;justify-content:center;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
 }
-.nav{width:min(740px,100%);display:flex;justify-content:space-around}
-.nav button{background:none;border:0;color:#8e8ea0;font-size:21px;padding:8px 15px;border-radius:13px}
-.nav button.active{color:#fff;background:rgba(255,41,71,.18);box-shadow:inset 0 0 0 1px rgba(255,41,71,.35)}
+.nav{width:min(760px,100%);display:flex;justify-content:space-around}
+.nav button{background:none;border:0;color:var(--muted);font-size:20px;padding:8px 16px;border-radius:12px}
+.nav button.active{color:var(--text);background:rgba(255,46,77,.16)}
 
-.page{display:none}
-.page.active{display:block;animation:fadeIn .2s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.grid-tile{
-  aspect-ratio:1;width:100%;object-fit:cover;background:var(--panel2);
-  border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
+@media(max-width:760px){
+  .auth-card{grid-template-columns:1fr}
+  .auth-side{border-left:0;border-bottom:1px solid var(--line);padding:24px}
+  .auth-form{padding:24px}
 }
-.grid-tile img{width:100%;height:100%;object-fit:cover}
-.notice{padding:28px 18px;text-align:center;color:var(--muted);font-size:13.5px}
-
-.profiletop{display:flex;gap:18px;align-items:center;padding:12px 4px;flex-wrap:wrap}
-.stats{display:flex;gap:22px;text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
-.stats b{display:block;color:var(--white);font-size:18px;margin-bottom:2px}
-
-.login{max-width:440px;margin:10vh auto;padding:26px}
-.login .brand{font-size:36px}
-.login p{color:var(--muted);line-height:1.85}
-.hide{display:none!important}
-.toast{color:#ff9cac;font-size:12.5px;margin-top:10px;min-height:18px}
-.toast.ok{color:var(--ok)}
-
-.user-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-@media(min-width:650px){main{padding:22px}.hero{padding:24px}.post{padding:18px}}
 </style>
 </head>
 <body>
 
-<div id="login" class="login panel">
-  <div class="brand">Insta<span>Najaf</span></div>
-  <p>مساحتك لمشاركة اللحظات والتواصل — من النجف إلى العالم.</p>
-  <button class="btn" style="width:100%" onclick="loginGoogle()">الدخول بواسطة Google</button>
-  <input id="email" class="field" type="email" placeholder="البريد الإلكتروني">
-  <button class="btn secondary" style="width:100%" onclick="emailLogin()">إرسال رابط الدخول</button>
-  <div id="loginMsg" class="toast"></div>
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-side">
+      <div>
+        <div class="brand">Insta<span>Najaf</span></div>
+        <h1>مجتمع بصري سريع من النجف إلى العالم</h1>
+        <p>واجهة أنظف، تسجيل دخول مرن، حفظ تلقائي للمسودات والوضع التجريبي، وحذف كامل للمنشورات والتعليقات.</p>
+        <div class="perks">
+          <div class="perk">✦ دخول بحساب Google أو البريد وكلمة المرور</div>
+          <div class="perk">✦ حفظ تلقائي للمسودة والبيانات المحلية (Base64)</div>
+          <div class="perk">✦ حذف المنشورات والتعليقات وتنظيف Storage</div>
+        </div>
+      </div>
+      <div class="muted">Firebase Auth + Firestore + Storage</div>
+    </div>
+
+    <div class="auth-form">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" onclick="setAuthMode('login')">تسجيل الدخول</button>
+        <button id="tabSignup" class="tab" onclick="setAuthMode('signup')">إنشاء حساب</button>
+      </div>
+
+      <button class="btn google" onclick="loginGoogle()">
+        <span>G</span>
+        <span>المتابعة باستخدام Google</span>
+      </button>
+
+      <div class="divider">أو بالبريد الإلكتروني</div>
+
+      <input id="authName" class="field hide" type="text" placeholder="الاسم الكامل">
+      <input id="authEmail" class="field" type="email" placeholder="البريد الإلكتروني">
+      <input id="authPass" class="field" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)">
+
+      <button id="authSubmitBtn" class="btn" style="width:100%" onclick="submitEmailAuth()">دخول</button>
+      <button class="btn ghost" style="width:100%;margin-top:8px" onclick="enterDemoMode()">دخول تجريبي سريع (محفوظ محلياً)</button>
+      <div id="authMsg" class="toast"></div>
+    </div>
+  </div>
 </div>
 
 <div id="app" class="shell hide">
   <header class="top">
     <div>
       <div class="brand">Insta<span>Najaf</span></div>
-      <div class="tag">لحظتك… قصتك… عالمك</div>
+      <div class="tag" id="modeTag">متصل بـ Firebase</div>
     </div>
     <div class="topactions">
-      <button class="topicon" onclick="switchPage('create')" title="منشور جديد">＋</button>
-      <button class="topicon" onclick="switchPage('alerts')" title="الإشعارات">♡</button>
+      <button class="iconbtn" onclick="switchPage('create')" title="منشور جديد">＋</button>
+      <button class="iconbtn" onclick="switchPage('alerts')" title="الإشعارات">♡</button>
     </div>
   </header>
 
   <main>
     <section id="feed" class="page active">
       <div class="hero">
-        <h1>أهلاً بك في مجتمعك ✦</h1>
-        <p>شارك صورك وأفكارك، اكتشف أشخاصاً جدد، وخلي لحظاتك توصل للعالم.</p>
+        <h2>أهلاً بك في InstaNajaf</h2>
+        <p>شارك صورك ويومياتك، وتفاعل مع منشورات المجتمع مع حفظ تلقائي للمسودات.</p>
       </div>
-      <div class="sectionhead"><h2>القصص</h2><span class="muted">لحظات سريعة</span></div>
-      <div id="stories" class="stories">
+      <div class="sectionhead"><h3>القصص</h3><span class="muted">سريعة</span></div>
+      <div class="stories">
         <div class="story" onclick="switchPage('create')"><div class="ring"><div>＋</div></div>قصتك</div>
+        <div class="story"><div class="ring"><div>🏛️</div></div>الكوفة</div>
+        <div class="story"><div class="ring"><div>📚</div></div>النجف</div>
+        <div class="story"><div class="ring"><div>☕</div></div>السهلة</div>
       </div>
-      <div class="sectionhead"><h2>آخر المنشورات</h2><span id="feedCount" class="muted">الموجز</span></div>
+      <div class="sectionhead"><h3>آخر المنشورات</h3><span id="feedCount" class="muted">0 منشور</span></div>
       <div id="posts"><div class="notice">جاري تحميل المنشورات…</div></div>
     </section>
 
     <section id="discover" class="page">
-      <div class="sectionhead"><h2>اكتشف المجتمع</h2></div>
-      <input id="search" class="field" placeholder="ابحث عن اسم أو اسم مستخدم..." oninput="searchUsers()">
+      <div class="sectionhead"><h3>اكتشف المجتمع</h3></div>
+      <input id="search" class="field" placeholder="ابحث عن اسم أو اسم مستخدم..." oninput="renderUsers()">
       <div id="users"></div>
-      <div class="sectionhead"><h2>استكشف المنشورات</h2></div>
+      <div class="sectionhead"><h3>استكشف الصور</h3></div>
       <div id="explore" class="grid"></div>
     </section>
 
     <section id="create" class="page">
-      <div class="sectionhead"><h2>إنشاء منشور جديد</h2></div>
-      <div class="composer">
-        <textarea id="caption" rows="4" maxlength="1000" placeholder="شنو تحب تشارك اليوم؟"></textarea>
-        <input id="media" class="field" type="file" accept="image/*">
+      <div class="sectionhead"><h3>إنشاء منشور جديد</h3></div>
+      <div class="card">
+        <textarea id="caption" class="field" rows="4" maxlength="1000" placeholder="شنو تحب تشارك اليوم؟" oninput="saveLocalState()"></textarea>
+        <input id="media" class="field" type="file" accept="image/*" onchange="previewImage()">
         <div id="preview"></div>
-        <div class="btnrow">
+        <div class="row">
           <button id="publishBtn" class="btn" onclick="publish()">نشر المنشور</button>
-          <button class="btn secondary" onclick="clearComposer()">مسح</button>
+          <button class="btn ghost" onclick="clearComposer()">مسح</button>
         </div>
         <div id="postMsg" class="toast"></div>
       </div>
     </section>
 
     <section id="inbox" class="page">
-      <div class="sectionhead"><h2>الرسائل</h2></div>
-      <div class="notice">واجهة الرسائل جاهزة للربط مع مجموعة محادثات Firestore.</div>
+      <div class="sectionhead"><h3>الرسائل</h3></div>
+      <div class="card notice">قسم الرسائل جاهز للربط مع مجموعة <code>chats</code> في Firestore.</div>
     </section>
 
     <section id="profile" class="page">
       <div class="sectionhead">
-        <h2>ملفي الشخصي</h2>
-        <button class="btn secondary small" onclick="switchPage('settings')">الإعدادات</button>
+        <h3>ملفي الشخصي</h3>
+        <button class="btn ghost small" onclick="switchPage('settings')">الإعدادات</button>
       </div>
-      <div class="profiletop">
-        <div class="avatar" id="myAvatar">IN</div>
-        <div>
-          <b id="myName">مستخدم InstaNajaf</b>
-          <div class="muted" id="myHandle"></div>
-          <div class="stats">
-            <span><b id="myPosts">0</b>منشور</span>
-            <span><b id="myFollowers">0</b>متابع</span>
-            <span><b id="myFollowing">0</b>يتابع</span>
+      <div class="card">
+        <div class="profiletop">
+          <div class="avatar" id="myAvatar">IN</div>
+          <div>
+            <b id="myName">مستخدم InstaNajaf</b>
+            <div class="muted" id="myHandle">@najaf_user</div>
+            <div class="stats">
+              <span><b id="myPosts">0</b>منشور</span>
+              <span><b id="myFollowers">0</b>متابع</span>
+              <span><b id="myFollowing">0</b>يتابع</span>
+            </div>
           </div>
         </div>
+        <p id="myBio" class="muted" style="line-height:1.8;margin:12px 2px 0"></p>
       </div>
-      <p id="myBio" class="muted" style="line-height:1.8;margin:10px 4px 16px"></p>
       <div id="myGrid" class="grid"></div>
     </section>
 
     <section id="settings" class="page">
-      <div class="sectionhead"><h2>إعدادات الحساب</h2></div>
-      <div class="panel">
-        <input id="name" class="field" maxlength="60" placeholder="الاسم">
-        <input id="username" class="field" maxlength="30" placeholder="اسم المستخدم">
-        <textarea id="bio" class="field" rows="3" maxlength="200" placeholder="نبذة قصيرة"></textarea>
-        <div class="btnrow">
+      <div class="sectionhead"><h3>إعدادات الحساب</h3></div>
+      <div class="card">
+        <input id="nameInput" class="field" maxlength="60" placeholder="الاسم">
+        <input id="usernameInput" class="field" maxlength="30" placeholder="اسم المستخدم">
+        <textarea id="bioInput" class="field" rows="3" maxlength="200" placeholder="نبذة قصيرة"></textarea>
+        <div class="row">
           <button class="btn" onclick="saveProfile()">حفظ التغييرات</button>
-          <button class="btn secondary" onclick="logout()">تسجيل الخروج</button>
+          <button class="btn ghost" onclick="logout()">تسجيل الخروج</button>
         </div>
         <div id="settingsMsg" class="toast"></div>
       </div>
     </section>
 
     <section id="alerts" class="page">
-      <div class="sectionhead"><h2>الإشعارات</h2></div>
-      <div id="alertsList" class="notice">لا توجد إشعارات جديدة حالياً.</div>
+      <div class="sectionhead"><h3>الإشعارات</h3></div>
+      <div class="card notice">لا توجد إشعارات جديدة حالياً.</div>
     </section>
   </main>
 
@@ -292,6 +408,57 @@ main{padding:16px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
 <script>
-firebase.initializeApp({
-  apiKey:"AIzaSyCeuHBwDLE5JSh7hyIiO7kTiL1snNDgJFI",
-  authDomain:"instanajaf-8
+const STORAGE_KEY = "instanajaf_state_v2";
+const firebaseConfig = {
+  apiKey: "ضع_API_KEY_هنا",
+  authDomain: "ضع_AUTH_DOMAIN_هنا",
+  projectId: "ضع_PROJECT_ID_هنا",
+  storageBucket: "ضع_STORAGE_BUCKET_هنا",
+  messagingSenderId: "ضع_MESSAGING_SENDER_ID_هنا",
+  appId: "ضع_APP_ID_هنا"
+};
+
+const isConfigured = !firebaseConfig.apiKey.startsWith("ضع_");
+let auth = null, db = null, storage = null;
+let authMode = "login";
+let demoUser = null;
+let currentUser = null;
+let postsCache = [];
+let usersCache = [];
+let previewDataUrl = "";
+
+if (isConfigured) {
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  storage = firebase.storage();
+}
+
+function saveLocalState() {
+  try {
+    const state = {
+      demoUser,
+      currentUser,
+      postsCache,
+      usersCache,
+      draftCaption: document.getElementById("caption")?.value || ""
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function loadLocalState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
+  document.getElementById("authName").classList.toggle("hide", mode === "login");
+  document.getElementById("authSubmitBtn
