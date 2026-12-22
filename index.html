@@ -190,7 +190,12 @@ const firebaseConfig = {
   messagingSenderId: "ضع_MESSAGING_SENDER_ID_هنا",
   appId: "ضع_APP_ID_هنا"
 };
-
+firebaseConfig.apiKey = "AIzaSyCeuHBwDLE5JSh7hyIiO7kTiL1snNDgJFI";
+firebaseConfig.authDomain = "instanajaf-8331b.firebaseapp.com";
+firebaseConfig.projectId = "instanajaf-8331b";
+firebaseConfig.storageBucket = "instanajaf-8331b.firebasestorage.app";
+firebaseConfig.messagingSenderId = "793014996377";
+firebaseConfig.appId = "1:793014996377:web:505e11257e1c906b2d1708";
 const $ = id => document.getElementById(id);
 const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let authMode = "login", me = null, myProfile = {}, posts = [], users = [], imageData = "", unsub = [];
